@@ -12,11 +12,85 @@
     <link rel="stylesheet" href="./scss/main.css">
     <!-- On charge uniquement Router.js en tant que module -->
     <script type="module" src="Router/Router.js"></script>
-    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
 </head>
 
 <body>
-    <header>Le menu du site Quai Antique<i class="bi bi-airplane"></i></header>
+    <!DOCTYPE html>
+    <html lang="fr">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Quai Antique</title>
+
+        <!-- Icônes Bootstrap -->
+        <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css">
+
+        <!-- Police Google Fonts Montserrat -->
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+            rel="stylesheet">
+
+        <!-- Ton CSS compilé (Bootstrap + ton style personnalisé) -->
+        <link rel="stylesheet" href="./scss/main.css">
+
+        <!-- Ton Routeur JS -->
+        <script type="module" src="Router/Router.js"></script>
+    </head>
+
+    <body>
+
+        <!-- BARRE DE NAVIGATION RESPONSIVE -->
+        <header>
+            <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+                <div class="container-fluid">
+                    <a class="navbar-brand fw-bold" href="#">Quai Antique</a>
+
+                    <!-- Bouton Burger (affiché uniquement sur Mobile / Tablette) -->
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <!-- Menu dépliant -->
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#">Accueil</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">La Carte & Menus</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Réservation</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Contact & Horaires</a>
+                            </li>
+                        </ul>
+
+                        <a href="#" class="btn btn-outline-primary">Connexion</a>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- CONTENU PRINCIPAL DE TES PAGES (INJECTÉ PAR LE ROUTEUR) -->
+        <main id="main-page" class="container my-4">
+            <h1>Bienvenue dans le restaurant Quai Antique</h1>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bg-dark  text-white py-4" data-bs-theme="dark">
+            <p class="mb-0">Le footer de mon site — Quai Antique</p>
+        </footer>
+
+        <!-- SCRIPT JAVASCRIPT BOOTSTRAP (OBLIGATOIREMENT ICI POUR LE BURGER MOBILE) -->
+        <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+
+    </html>
 
     <main id="main-page">
         <!-- Le contenu des pages sera injecté ici -->
