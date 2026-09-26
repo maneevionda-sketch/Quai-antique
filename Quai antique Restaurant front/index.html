@@ -5,98 +5,98 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quai Antique</title>
-    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css">
-    <!-- beje tek google font po pate kohe plus-->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./scss/main.css">
-    <!-- On charge uniquement Router.js en tant que module -->
-    <script type="module" src="Router/Router.js"></script>
 
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <!-- Icônes Bootstrap -->
+    <link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <!-- Polices Google Fonts Montserrat + Playfair Display -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- Ton CSS compilé (Bootstrap + Ton style personnalisé) -->
+    <link rel="stylesheet" href="./scss/main.css">
 </head>
 
 <body>
-    <!DOCTYPE html>
-    <html lang="fr">
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Quai Antique</title>
+    <!-- BARRE DE NAVIGATION RESPONSIVE -->
+    <header>
+        <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" href="/">Quai Antique</a>
 
-        <!-- Icônes Bootstrap -->
-        <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css">
+                <!-- Bouton Burger (affiche/masque sur mobile) -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-        <!-- Police Google Fonts Montserrat -->
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
-            rel="stylesheet">
-
-        <!-- Ton CSS compilé (Bootstrap + ton style personnalisé) -->
-        <link rel="stylesheet" href="./scss/main.css">
-
-        <!-- Ton Routeur JS -->
-        <script type="module" src="Router/Router.js"></script>
-    </head>
-
-    <body>
-
-        <!-- BARRE DE NAVIGATION RESPONSIVE -->
-        <header>
-            <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
-                <div class="container-fluid">
-                    <a class="navbar-brand fw-bold" href="#">Quai Antique</a>
-
-                    <!-- Bouton Burger (affiché uniquement sur Mobile / Tablette) -->
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-
-                    <!-- Menu dépliant -->
-                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                            <li class="nav-item">
-                                <a class="nav-link active" aria-current="page" href="#">Accueil</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">La Carte & Menus</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">Réservation</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">Contact & Horaires</a>
-                            </li>
-                        </ul>
-
-                        <a href="#" class="btn btn-outline-primary">Connexion</a>
-                    </div>
+                <!-- Menu dépliant -->
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="/">Accueil</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">La Carte & Menus</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Réservation</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Contact & Horaires</a>
+                        </li>
+                    </ul>
+                    <a href="/" class="btn btn-outline-primary">Connexion</a>
                 </div>
-            </nav>
-        </header>
+            </div>
+        </nav>
+    </header>
 
-        <!-- CONTENU PRINCIPAL DE TES PAGES (INJECTÉ PAR LE ROUTEUR) -->
-        <main id="main-page" class="container my-4">
-            <h1>Bienvenue dans le restaurant Quai Antique</h1>
-        </main>
+    <!-- CONTENU PRINCIPAL DE TES PAGES (INJECTÉ PAR LE ROUTEUR) -->
+    <main id="main-page" class="container py-4">
+        <h1>Bienvenue dans le restaurant Quai Antique</h1>
 
-        <!-- FOOTER -->
-        <footer class="bg-dark  text-white py-4" data-bs-theme="dark">
-            <p class="mb-0">Le footer de mon site — Quai Antique</p>
-        </footer>
+        <div class="card p-4 m-auto" style="max-width: 600px;">
+            <h2 class="text-center mb-4">Réservation en Ligne</h2>
 
-        <!-- SCRIPT JAVASCRIPT BOOTSTRAP (OBLIGATOIREMENT ICI POUR LE BURGER MOBILE) -->
-        <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    </body>
+            <!-- Disposition Texte à gauche / Image à droite -->
+            <div class="row d-flex align-items-center">
+                <div class="col-md-6">
+                    <p>Vous pouvez dès maintenant réserver votre table sur ce site ! Il suffit de cliquer sur le bouton
+                        ci-dessous.</p>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="./assets/very/time-image.jpg" class="img-fluid rounded" alt="Table restaurant">
+                </div>
+            </div>
 
-    </html>
-
-    <main id="main-page">
-        <!-- Le contenu des pages sera injecté ici -->
+            <!-- Bouton centré -->
+            <div class="text-center mt-3">
+                <a href="#" class="btn btn-dark px-4">Réserver</a>
+            </div>
+        </div>
     </main>
 
-    <footer>Le footer de mon site</footer>
-</body>
+    <!--  le footer de mon site Quai Antique -->
+    <footer class="bg-dark text-white text-center footer">
+        <div class="row m-0">
+            <div class="col-12 col-lg-4">
+                <h3 class="text-primary">Nos horaires</h3>
+                <p>Du mardi au dimanche 12:00-14:00 18:00-23:00</p>
+            </div>
+            <div class="col-6 col-lg-4">
+                <p>Quai Antique<br>5 rue de la route<br>31150 Ville<br>04 01 01 01 01</p>
+            </div>
+            <div class="col-6 col-lg-4">
+                <p>contact@quaiantique.fr</p>
+            </div>
+        </div>
+    </footer>
 
-</html>
+    <!-- SCRIPT JAVASCRIPT BOOTSTRAP (OBLIGATOIREMENT ICI POUR LE BURGER) -->
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- On charge uniquement Router.js en module -->
+    <script type="module" src="./Router/Router.js"></script>

@@ -1,4 +1,25 @@
+@import url("node_modules/bootstrap-icons/font/bootstrap-icons.css");
+@import "custom";
 
+html {
+  position: relative;
+  min-height: 100%;
+}
 
-@import url("/node_modules/bootstrap-icons/font/bootstrap-icons.css");
-@import 'custom';
+main {
+  min-height: 100%;
+  margin-bottom: 250px;
+}
+
+footer,
+.footer {
+  padding: 15px;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+}
+
+p {
+  font-family: serif;
+  font-size: 18px;
+}
