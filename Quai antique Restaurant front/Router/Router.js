@@ -1,5 +1,11 @@
 import Route from "./Route.js";
 import { allRoutes, websiteName } from "./allRouter.js";
+//Pour charger dyminaquiment le nav bar et ne pas avoir le desynchronisation des pages
+fetch("../partials/header.html")
+  .then((res) => res.text())
+  .then((html) => {
+    document.getElementById("site-header").innerHTML = html;
+  });
 
 // Création d'une route pour la page 404
 const route404 = new Route("404", "Page introuvable", "pages/404.html");

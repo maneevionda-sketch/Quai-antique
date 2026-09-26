@@ -31,13 +31,13 @@
   --bs-gray-800: #343a40;
   --bs-gray-900: #212529;
   --bs-primary: #906427;
-  --bs-secondary: #B6AC97;
+  --bs-secondary: #b6ac97;
   --bs-success: #198754;
   --bs-info: #0dcaf0;
   --bs-warning: #ffc107;
   --bs-danger: #dc3545;
   --bs-light: #f8f9fa;
-  --bs-dark: #392C1E;
+  --bs-dark: #392c1e;
   --bs-primary-rgb: 144, 100, 39;
   --bs-secondary-rgb: 182, 172, 151;
   --bs-success-rgb: 25, 135, 84;
@@ -2035,7 +2035,7 @@ progress {
 
 .table-dark {
   --bs-table-color: #fff;
-  --bs-table-bg: #392C1E;
+  --bs-table-bg: #392c1e;
   --bs-table-border-color: rgb(96.6, 86.2, 75);
   --bs-table-striped-bg: rgb(66.9, 54.55, 41.25);
   --bs-table-striped-color: #fff;
@@ -3030,8 +3030,8 @@ textarea.form-control-lg {
 
 .btn-secondary {
   --bs-btn-color: #292222;
-  --bs-btn-bg: #B6AC97;
-  --bs-btn-border-color: #B6AC97;
+  --bs-btn-bg: #b6ac97;
+  --bs-btn-border-color: #b6ac97;
   --bs-btn-hover-color: #292222;
   --bs-btn-hover-bg: rgb(192.95, 184.45, 166.6);
   --bs-btn-hover-border-color: rgb(189.3, 180.3, 161.4);
@@ -3041,8 +3041,8 @@ textarea.form-control-lg {
   --bs-btn-active-border-color: rgb(189.3, 180.3, 161.4);
   --bs-btn-active-shadow: inset 0 3px 5px rgba(41, 34, 34, 0.125);
   --bs-btn-disabled-color: #292222;
-  --bs-btn-disabled-bg: #B6AC97;
-  --bs-btn-disabled-border-color: #B6AC97;
+  --bs-btn-disabled-bg: #b6ac97;
+  --bs-btn-disabled-border-color: #b6ac97;
 }
 
 .btn-success {
@@ -3132,8 +3132,8 @@ textarea.form-control-lg {
 
 .btn-dark {
   --bs-btn-color: #fff;
-  --bs-btn-bg: #392C1E;
-  --bs-btn-border-color: #392C1E;
+  --bs-btn-bg: #392c1e;
+  --bs-btn-border-color: #392c1e;
   --bs-btn-hover-color: #fff;
   --bs-btn-hover-bg: rgb(86.7, 75.65, 63.75);
   --bs-btn-hover-border-color: rgb(76.8, 65.1, 52.5);
@@ -3143,8 +3143,8 @@ textarea.form-control-lg {
   --bs-btn-active-border-color: rgb(76.8, 65.1, 52.5);
   --bs-btn-active-shadow: inset 0 3px 5px rgba(41, 34, 34, 0.125);
   --bs-btn-disabled-color: #fff;
-  --bs-btn-disabled-bg: #392C1E;
-  --bs-btn-disabled-border-color: #392C1E;
+  --bs-btn-disabled-bg: #392c1e;
+  --bs-btn-disabled-border-color: #392c1e;
 }
 
 .btn-outline-primary {
@@ -3165,19 +3165,19 @@ textarea.form-control-lg {
 }
 
 .btn-outline-secondary {
-  --bs-btn-color: #B6AC97;
-  --bs-btn-border-color: #B6AC97;
+  --bs-btn-color: #b6ac97;
+  --bs-btn-border-color: #b6ac97;
   --bs-btn-hover-color: #292222;
-  --bs-btn-hover-bg: #B6AC97;
-  --bs-btn-hover-border-color: #B6AC97;
+  --bs-btn-hover-bg: #b6ac97;
+  --bs-btn-hover-border-color: #b6ac97;
   --bs-btn-focus-shadow-rgb: 182, 172, 151;
   --bs-btn-active-color: #292222;
-  --bs-btn-active-bg: #B6AC97;
-  --bs-btn-active-border-color: #B6AC97;
+  --bs-btn-active-bg: #b6ac97;
+  --bs-btn-active-border-color: #b6ac97;
   --bs-btn-active-shadow: inset 0 3px 5px rgba(41, 34, 34, 0.125);
-  --bs-btn-disabled-color: #B6AC97;
+  --bs-btn-disabled-color: #b6ac97;
   --bs-btn-disabled-bg: transparent;
-  --bs-btn-disabled-border-color: #B6AC97;
+  --bs-btn-disabled-border-color: #b6ac97;
   --bs-gradient: none;
 }
 
@@ -3267,19 +3267,19 @@ textarea.form-control-lg {
 }
 
 .btn-outline-dark {
-  --bs-btn-color: #392C1E;
-  --bs-btn-border-color: #392C1E;
+  --bs-btn-color: #392c1e;
+  --bs-btn-border-color: #392c1e;
   --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #392C1E;
-  --bs-btn-hover-border-color: #392C1E;
+  --bs-btn-hover-bg: #392c1e;
+  --bs-btn-hover-border-color: #392c1e;
   --bs-btn-focus-shadow-rgb: 57, 44, 30;
   --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: #392C1E;
-  --bs-btn-active-border-color: #392C1E;
+  --bs-btn-active-bg: #392c1e;
+  --bs-btn-active-border-color: #392c1e;
   --bs-btn-active-shadow: inset 0 3px 5px rgba(41, 34, 34, 0.125);
-  --bs-btn-disabled-color: #392C1E;
+  --bs-btn-disabled-color: #392c1e;
   --bs-btn-disabled-bg: transparent;
-  --bs-btn-disabled-border-color: #392C1E;
+  --bs-btn-disabled-border-color: #392c1e;
   --bs-gradient: none;
 }
 
@@ -11990,7 +11990,8 @@ main {
   margin-bottom: 250px;
 }
 
-footer, .footer {
+footer,
+.footer {
   padding: 15px;
   position: absolute;
   bottom: 0;
@@ -12000,4 +12001,29 @@ footer, .footer {
 p {
   font-family: serif;
   font-size: 18px;
+}
+
+.hero-scene {
+  position: relative;
+}
+.hero-scene::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url(../images/FondHeroScene.jpg);
+  background-size: cover;
+  filter: brightness(0.3);
+}
+.hero-scene * {
+  position: relative;
+}
+.hero-scene .hero-scene-content {
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }/*# sourceMappingURL=main.css.map */

@@ -21,39 +21,7 @@
 <body>
 
     <!-- BARRE DE NAVIGATION RESPONSIVE -->
-    <header>
-        <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
-            <div class="container-fluid">
-                <a class="navbar-brand fw-bold" href="/">Quai Antique</a>
-
-                <!-- Bouton Burger (affiche/masque sur mobile) -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <!-- Menu dépliant -->
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="/">Accueil</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/">La Carte & Menus</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/">Réservation</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/">Contact & Horaires</a>
-                        </li>
-                    </ul>
-                    <a href="/" class="btn btn-outline-primary">Connexion</a>
-                </div>
-            </div>
-        </nav>
-    </header>
+    <header id="site-header"></header>
 
     <!-- CONTENU PRINCIPAL DE TES PAGES (INJECTÉ PAR LE ROUTEUR) -->
     <main id="main-page" class="container py-4">
@@ -80,7 +48,7 @@
         </div>
     </main>
 
-    <!--  le footer de mon site Quai Antique -->
+    <!-- FOOTER - le footer de mon site - Quai Antique -->
     <footer class="bg-dark text-white text-center footer">
         <div class="row m-0">
             <div class="col-12 col-lg-4">
@@ -100,3 +68,7 @@
     <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <!-- On charge uniquement Router.js en module -->
     <script type="module" src="./Router/Router.js"></script>
+
+</body>
+
+</html>
