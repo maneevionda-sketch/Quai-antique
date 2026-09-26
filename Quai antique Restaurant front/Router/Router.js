@@ -6,23 +6,35 @@ fetch("../partials/header.html")
   .then((html) => {
     document.getElementById("site-header").innerHTML = html;
   });
+//per te bere funksionin e butonit
+  document.addEventListener('click', (e) => {
+    if (e.target.matches('a[href^="/"]')) {
+        e.preventDefault();
+        window.history.pushState({}, '', e.target.href);
+        LoadContentPage();
+    }
+});
+
 
 // Création d'une route pour la page 404
 const route404 = new Route("404", "Page introuvable", "pages/404.html");
 
 // Fonction pour récupérer la route correspondant à une URL donnée
 const getRouteByUrl = (url) => {
-  let currentRoute = null;
-  allRoutes.forEach((element) => {
-    if (element.url === url) {
-      currentRoute = element;
+    let currentRoute = null;
+    // Normalise l'URL : traite "/index.html" comme "/"
+    const normalizedUrl = (url === "/index.html") ? "/" : url;
+
+    allRoutes.forEach((element) => {
+        if (element.url === normalizedUrl) {
+            currentRoute = element;
+        }
+    });
+    if (currentRoute != null) {
+        return currentRoute;
+    } else {
+        return route404;
     }
-  });
-  if (currentRoute != null) {
-    return currentRoute;
-  } else {
-    return route404;
-  }
 };
 
 // Fonction pour charger le contenu de la page
