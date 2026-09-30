@@ -1,9 +1,26 @@
-@import url("node_modules/bootstrap-icons/font/bootstrap-icons.css");
-@import "custom";
+@use "custom";
+@import url("../node_modules/bootstrap-icons/font/bootstrap-icons.css");
 
+//pour le style de html.
 html {
   position: relative;
   min-height: 100%;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Playfair Display, serif;
+}
+
+p {
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
 }
 
 main {
@@ -11,19 +28,17 @@ main {
   margin-bottom: 250px;
 }
 
-footer,
 .footer {
   padding: 15px;
   position: absolute;
   bottom: 0;
   width: 100%;
+
 }
 
-p {
-  font-family: serif;
-  font-size: 18px;
-}
 
+
+//bloc bigtitle
 .hero-scene {
   position: relative;
 
@@ -53,6 +68,7 @@ p {
   }
 }
 
+//Pour la page gallery
 .gallery-item {
   position: relative;
   height: 250px;
@@ -89,4 +105,58 @@ p {
 
 .gallery-item:hover .gallery-overlay {
   opacity: 1;
+}
+
+//pour la page de la carte
+* {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  min-width: 0;
+}
+
+.menu-item {
+  padding: 1.5rem;
+  border-bottom: 1px solid #ddd;
+
+  .menu-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+
+    h3 {
+      font-size: 1.3rem;
+      margin: 0;
+      flex: 1;
+    }
+
+    .prix {
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+  }
+
+  .description {
+    color: #666;
+    font-style: italic;
+  }
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  margin-top: 3rem;
+}
+
+//pour les img
+.image-card {
+  position: relative;
+
+  .titre-image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
 }
