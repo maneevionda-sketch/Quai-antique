@@ -41,5 +41,18 @@ Déplacement du bloc `hero-scene` de `index.html` vers les pages concernées (`h
 **2. Fix Galerie : boutons Edit / Delete au hover**
 Refactor SCSS : imbrication corrigée dans `.gallery-item` + gestion du hover + recompilation CSS. Suppression de l'ancien bloc `.image-card`.
 
+## Travail du jour - 07/10/2025
+
+**3. Modales Galerie**
+Ajout de 2 modales Bootstrap 5 :
+- `#EditionPhotoModal` : ajout / édition d'une photo
+- `#DeletePhotoModal` : confirmation de suppression
+- Ajout du bouton "Ajouter une photo"
+
+**4. Partie JS**
+Mise en place de `js/galerie.js` pour rendre la galerie dynamique (ajout, édition, suppression côté front).
+
+Projet Front stable et fonctionnel.
+
 ## Auteur
 Mane Evionda - DWWM STUDI

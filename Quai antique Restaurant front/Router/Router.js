@@ -37,7 +37,6 @@ const loadHeader = async () => {
 const handleLocation = async () => {
   const currentPath = window.location.pathname;
   const path = normalizePath(currentPath);
-  
 
   // Met l'URL affichée au propre (ex: /index.html -> /home)
   if (path !== currentPath) {
@@ -49,6 +48,19 @@ const handleLocation = async () => {
 
   try {
     main.innerHTML = await fetchHTML(route.pathHtml);
+
+    // Affiche la bonne image dans la modale de suppression galerie
+    const deleteModal = document.getElementById("DeletePhotoModal");
+    if (deleteModal) {
+      deleteModal.addEventListener("show.bs.modal", (event) => {
+        const button = event.relatedTarget;
+        const titre = button.getAttribute("data-titre");
+        const image = button.getAttribute("data-image");
+        deleteModal.querySelector("#deleteTitre").textContent = titre;
+        deleteModal.querySelector("#deleteImage").src = image;
+      });
+    }
+
     document.title = `${route.title} - ${websiteName}`;
     window.scrollTo(0, 0);
   } catch (error) {
@@ -67,7 +79,7 @@ const routeEvent = (event) => {
   const link = event.target.closest("a");
   if (!link) return;
 
-  // Ignore les liens externes, target="_blank", téléchargements et ancres "#"
+  // Ignore les liens externes, target="_blank", téléchargements et ancres
   const url = new URL(link.href, window.location.origin);
   if (url.origin !== window.location.origin) return;
   if (link.target === "_blank" || link.hasAttribute("download")) return;
