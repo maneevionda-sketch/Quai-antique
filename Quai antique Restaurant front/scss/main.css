@@ -12014,6 +12014,7 @@ main {
 }
 
 .hero-scene {
+  margin-bottom: 15px;
   position: relative;
 }
 .hero-scene::before {

@@ -5,7 +5,10 @@ export const allRoutes = [
   new Route("/home", "home", "/pages/home.html"),
   new Route("/galerie", "La Galerie", "/pages/galerie.html"),
   new Route("/carte", "La carte", "/pages/carte.html"),
+  new Route("/contact", "Contact", "/pages/contact.html"),
+  new Route("/signin", "Connexion", "/pages/signin.html"),
 ];
+
 
 // Titre de base du site
 export const websiteName = "Quai Antique";

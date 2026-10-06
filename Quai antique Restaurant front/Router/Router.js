@@ -37,6 +37,7 @@ const loadHeader = async () => {
 const handleLocation = async () => {
   const currentPath = window.location.pathname;
   const path = normalizePath(currentPath);
+  
 
   // Met l'URL affichée au propre (ex: /index.html -> /home)
   if (path !== currentPath) {
