@@ -12003,7 +12003,7 @@ p {
 
 main {
   min-height: 100%;
-  margin-bottom: 250px;
+  margin-bottom: 270px;
 }
 
 .footer {
@@ -12050,28 +12050,41 @@ main {
   height: 100%;
   -o-object-fit: cover;
      object-fit: cover;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, filter 0.3s ease;
 }
-.gallery-item:hover img {
-  transform: scale(1.08);
-}
-
-.gallery-overlay {
+.gallery-item .gallery-overlay {
   position: absolute;
   inset: 0;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
+  justify-content: center;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
   opacity: 0;
   transition: opacity 0.3s ease;
+  z-index: 1;
 }
-.gallery-overlay .titre-image {
+.gallery-item .gallery-overlay .titre-image {
   color: white;
-  padding: 1rem;
   margin: 0;
 }
-
-.gallery-item:hover .gallery-overlay {
+.gallery-item .action-image-buttons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 8px;
+  display: flex;
+  justify-content: space-between;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+.gallery-item:hover img {
+  transform: scale(1.08);
+  filter: brightness(0.8);
+}
+.gallery-item:hover .gallery-overlay,
+.gallery-item:hover .action-image-buttons {
   opacity: 1;
 }
 
@@ -12110,14 +12123,4 @@ main {
   text-align: center;
   margin-bottom: 2rem;
   margin-top: 3rem;
-}
-
-.image-card {
-  position: relative;
-}
-.image-card .titre-image {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
 }/*# sourceMappingURL=main.css.map */

@@ -25,7 +25,7 @@ p {
 
 main {
   min-height: 100%;
-  margin-bottom: 250px;
+  margin-bottom: 270px;
 }
 
 .footer {
@@ -35,8 +35,6 @@ main {
   width: 100%;
 
 }
-
-
 
 //bloc bigtitle
 .hero-scene {
@@ -56,7 +54,7 @@ main {
   }
 
   * {
-//Positionner les éléments devant le ::before
+    //Positionner les éléments devant le ::before
     position: relative;
   }
 
@@ -69,7 +67,7 @@ main {
   }
 }
 
-//Pour la page gallery
+// Pour la page gallery
 .gallery-item {
   position: relative;
   height: 250px;
@@ -80,32 +78,50 @@ main {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, filter 0.3s ease;
   }
 
-  &:hover img {
-    transform: scale(1.08);
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+
+    .titre-image {
+      color: white;
+      margin: 0;
+    }
   }
-}
 
-.gallery-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-
-  .titre-image {
-    color: white;
-    padding: 1rem;
-    margin: 0;
+  .action-image-buttons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 8px;
+    display: flex;
+    justify-content: space-between;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
   }
-}
 
-.gallery-item:hover .gallery-overlay {
-  opacity: 1;
+  &:hover {
+    img {
+      transform: scale(1.08);
+      filter: brightness(0.8);
+    }
+
+    .gallery-overlay,
+    .action-image-buttons {
+      opacity: 1;
+    }
+  }
 }
 
 //pour la page de la carte
@@ -151,13 +167,3 @@ main {
 }
 
 //pour les img
-.image-card {
-  position: relative;
-
-  .titre-image {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-}

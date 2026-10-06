@@ -1,36 +1,45 @@
 # Quai Antique - ECF STUDI
 
-Restaurant gastronomique du Chef Arnaud Michant - Chambéry
+Restaurant gastronomique du Chef Arnaud Michant - Chambéry.
+Site vitrine et de réservation - Projet ECF Graduate Développeur Web et Web Mobile.
 
 ## Description
-Site vitrine et de réservation pour le restaurant Quai Antique. 
-Projet ECF Graduate Développeur Web et Web Mobile.
+Site vitrine pour la présentation du restaurant, ses menus et sa galerie, avec système de réservation.
 
 ## Maquettage
-- Wireframes réalisés à la main (basse fidélité)
-- Zoning réalisé sur diagrams.net / draw.io
-- Fichiers : `docs/Dossier_Maquettage_Quai_Antique.pdf` et `docs/use-case-quai-antique.pdf`
+- Wireframes à la main (basse fidélité)
+- Zoning réalisé sur diagrams.net
+- Dossier : `docs/Dossier_Maquettage_Quai_Antique.pdf` et `docs/use-case-quai-antique.pdf`
 
 ## Charte graphique
-- Police titres : Montserrat
-- Police textes : Hind Madurai
-- Couleurs : #392C1E (marron), #906427 (or), #B6AC97 (beige), #BB2D3B (rouge)
+- **Titres :** Montserrat
+- **Textes :** Hind Madurai
+- **Couleurs :** #392C1E (marron), #906427 (or), #B6AC97 (beige), #8B2D3B (rouge)
 
 ## Stack technique
 - Front : HTML5 / SCSS / Bootstrap 5 / JavaScript
-- Gestion de projet : Git / 【entity-GitHub¦canonical_name=GitHub】
+- Router : Vanilla JS SPA
+- Gestion de projet : Git / GitHub
 
 ## Pages
 - Home
 - Nos menus / Carte
 - Galerie
 - Contact / Réservation
-- Connexion / Inscription (en cours)
+- Connexion / Inscription
 
 ## Installation
-1. Cloner le repo
+1. Cloner le repo : `git clone ...`
 2. `npm install`
-3. `npm run dev`
+3. Lancer Live Sass Compiler (Watching...) + Live Server sur `index.html`
+
+## Corrections effectuées - 06/10/2025
+
+**1. Fix Hero affiché sur toutes les pages**
+Déplacement du bloc `hero-scene` de `index.html` vers les pages concernées (`home.html`, `signin.html`).
+
+**2. Fix Galerie : boutons Edit / Delete au hover**
+Refactor SCSS : imbrication corrigée dans `.gallery-item` + gestion du hover + recompilation CSS. Suppression de l'ancien bloc `.image-card`.
 
 ## Auteur
-Mane Evionda - DWWM STUDI 
+Mane Evionda - DWWM STUDI

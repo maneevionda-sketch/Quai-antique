@@ -26,7 +26,7 @@ const fetchHTML = async (url) => {
 const loadHeader = async () => {
   const header = document.getElementById(HEADER_ID);
   try {
-    header.innerHTML = await fetchHTML("/partials/header.html");
+    header.innerHTML = await fetchHTML("./partials/header.html");
   } catch (error) {
     console.error("Erreur lors du chargement du header :", error);
     header.innerHTML = `<p style="color:red">${error.message}</p>`;
