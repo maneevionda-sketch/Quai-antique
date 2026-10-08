@@ -166,4 +166,34 @@ main {
   margin-top: 3rem;
 }
 
-//pour les img
+.allreservations{
+    a{
+        display: block;
+        color: black;
+        padding:10px;
+    }
+}
+
+// admin Modales
+.menu-item {
+    position: relative;
+    .admin-actions {
+        position: absolute; top: 8px; right: 8px;
+        opacity: 0; transition: 0.2s;
+    }
+    &:hover .admin-actions { opacity: 1; }
+}
+.prix { color: #C06C4E; }
+
+.modal-admin, .modal {
+    display: none; position: fixed; inset: 0; z-index: 9999;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+    justify-content: center; align-items: center;
+    &.show { display: flex; }
+}
+.modal-admin-content, .modal-content {
+    background: white; padding: 25px; border-radius: 16px;
+    width: 90%; max-width: 500px;
+    animation: slideUp 0.3s ease;
+}
+@keyframes slideUp { from{transform:translateY(20px); opacity:0} to{transform:translateY(0); opacity:1} }

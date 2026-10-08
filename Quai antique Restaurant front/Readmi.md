@@ -33,26 +33,42 @@ Site vitrine pour la présentation du restaurant, ses menus et sa galerie, avec 
 2. `npm install`
 3. Lancer Live Sass Compiler (Watching...) + Live Server sur `index.html`
 
-## Corrections effectuées - 06/10/2025
+## 06/10/2025 - Stabilisation Front
 
-**1. Fix Hero affiché sur toutes les pages**
+**4. Fix Hero affiché sur toutes les pages**
 Déplacement du bloc `hero-scene` de `index.html` vers les pages concernées (`home.html`, `signin.html`).
 
 **2. Fix Galerie : boutons Edit / Delete au hover**
-Refactor SCSS : imbrication corrigée dans `.gallery-item` + gestion du hover + recompilation CSS. Suppression de l'ancien bloc `.image-card`.
+Refactor SCSS : imbrication corrigée dans `.gallery-item` + gestion du hover + recompilation CSS. Suppression de l'ancien bloc `.img-card`.
 
-## Travail du jour - 07/10/2025
+## 07/10/2025 - Galerie dynamique
 
-**3. Modales Galerie**
-Ajout de 2 modales Bootstrap 5 :
-- `#EditionPhotoModal` : ajout / édition d'une photo
-- `#DeletePhotoModal` : confirmation de suppression
+**Modales Galerie**
+- Intégration de 2 modales Bootstrap 5 :
+    - `EditionPhotoModal` : création / édition d'une photo
+    - `DeletePhotoModal` : confirmation de suppression
 - Ajout du bouton "Ajouter une photo"
 
-**4. Partie JS**
-Mise en place de `js/galerie.js` pour rendre la galerie dynamique (ajout, édition, suppression côté front).
+**Logique Front**
+- Implémentation de `js/galerie.js` : rendu dynamique de la galerie (ajout, édition, suppression côté front)
 
 Projet Front stable et fonctionnel.
+
+## 08/10/2025 - Correctifs UI & Gestion
+
+**Navigation**
+- Fix header : suppression des caractères parasites affichés sur toutes les pages
+- Fix CTA principal : le bouton Réserver du hero pointait vers `/reserver` (404), corrigé vers `/allResa`
+- Harmonisation des liens Réserver sur l'ensemble du site
+
+**Espace client**
+- Page `Vos réservations` : affichage de la liste des réservations avec détails
+
+**Espace administration**
+- Page `admin/carte` : interface de gestion des plats
+- Page `admin/reservations` : visualisation de toutes les réservations avec actions
+**Espace client :**
+- Page `Vos réservations` : affichage de la liste des réservations avec détails
 
 ## Auteur
 Mane Evionda - DWWM STUDI

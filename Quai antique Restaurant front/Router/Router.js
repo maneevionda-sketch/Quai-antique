@@ -61,6 +61,33 @@ const handleLocation = async () => {
       });
     }
 
+    // --- AJOUT ICI, DANS LE TRY, APRES TA GALERIE ---
+    const annulationModal = document.getElementById("modalAnnulation");
+    if (annulationModal) {
+      annulationModal.addEventListener("show.bs.modal", (event) => {
+        const button = event.relatedTarget;
+        const item = button.closest(".reservation-item");
+        if (!item) return;
+        annulationModal.querySelector("#modalDate").textContent = item.dataset.date;
+        annulationModal.querySelector("#modalHeure").textContent = item.dataset.heure;
+        annulationModal.querySelector("#modalPersonnes").textContent = item.dataset.personnes;
+        annulationModal.querySelector("#modalAllergie").textContent = item.dataset.allergie;
+        annulationModal._resaAAnnuler = item;
+      });
+    }
+    const btnConfirmer = document.getElementById('btnConfirmerAnnulation');
+    if (btnConfirmer) {
+      btnConfirmer.addEventListener('click', () => {
+        const modalEl = document.getElementById("modalAnnulation");
+        const item = modalEl?._resaAAnnuler;
+        if (item) {
+          item.remove();
+          bootstrap.Modal.getInstance(modalEl).hide();
+        }
+      });
+    }
+    // --- FIN AJOUT ---
+
     document.title = `${route.title} - ${websiteName}`;
     window.scrollTo(0, 0);
   } catch (error) {
