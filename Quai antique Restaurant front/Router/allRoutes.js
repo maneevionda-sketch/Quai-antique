@@ -2,16 +2,18 @@ import Route from "./route.js";
 
 // Définition des routes
 export const allRoutes = [
+    new Route("/", "home", "/pages/home.html"),
     new Route("/home", "home", "/pages/home.html"),
     new Route("/galerie", "La galerie", "/pages/galerie.html"),
     new Route("/carte", "La carte", "/pages/carte.html"),
     new Route("/signin", "Connexion", "/pages/auth/signin.html"),
-    new Route("/signup", "Inscription", "/pages/auth/signup.html"),
+    new Route("/signup", "Inscription", "/pages/auth/signup.html", "/js/auth/signup.js"),
     new Route("/account", "Mon compte", "/pages/auth/account.html"),
-    new Route("/editpassword", "Changement de mot de passe", "/pages/auth/editpassword.html"),
+    new Route("/editPassword", "Changement de mot de passe", "/pages/auth/editpassword.html"),
     new Route("/allResa", "Vos réservations", "/pages/reservation/allResa.html"),
-    
-    // --- admin ---
+    new Route("/reserver", "Réserver", "/pages/reservation/reserver.html"),
+    new Route("/reservation", "Réserver", "/pages/reservation/reserver.html"),
+    // ---- admin ----
     new Route("/admin/carte", "Gestion Carte", "/pages/admin/carte.html"),
     new Route("/admin/reservations", "Admin Réservations", "/pages/admin/reservations.html"),
 ];

@@ -1,105 +1,75 @@
 <div class="hero-scene text-center text-white">
-  <div class="hero-scene-content">
-    <h1>Toutes les réservations</h1>
-  </div>
+    <div class="hero-scene-content">
+        <h1>Toutes les réservations</h1>
+    </div>
 </div>
 
 <div class="container my-5">
-  <h2 class="mb-4">Administration</h2>
-  <div class="table-responsive">
-    <table class="table table-hover">
-      <thead>
-        <tr>
-          <th>Nom</th>
-          <th>Date</th>
-          <th>Heure</th>
-          <th>Personnes</th>
-          <th>Allergies</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody id="adminAllReservations">
-        <!-- Exemple, sera généré en JS plus tard -->
-        <tr>
-          <td>Dupont Jean</td>
-          <td>12/05/2023</td>
-          <td>12:10</td>
-          <td>5</td>
-          <td>Pas d'allergie</td>
-          <td>
-            <button class="btn btn-sm btn-outline-dark btn-edit-resa">
-              Modifier
-            </button>
-            <button
-              class="btn btn-sm btn-outline-danger btn-annuler"
-              data-bs-toggle="modal"
-              data-bs-target="#modalAnnulation"
-            >
-              Annuler
-            </button>
-          </td>
-        </tr>
-        <tr>
-          <td>Martin Sophie</td>
-          <td>14/05/2023</td>
-          <td>19:30</td>
-          <td>2</td>
-          <td>Gluten</td>
-          <td>
-            <button class="btn btn-sm btn-outline-dark btn-edit-resa">
-              Modifier
-            </button>
-            <button
-              class="btn btn-sm btn-outline-danger btn-annuler"
-              data-bs-toggle="modal"
-              data-bs-target="#modalAnnulation"
-            >
-              Annuler
-            </button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+    <h2 class="mb-4">Administration</h2>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Date</th>
+                    <th>Heure</th>
+                    <th>Personnes</th>
+                    <th>Allergies</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="adminAllReservations">
+                <!-- Exemple, sera généré en JS plus tard -->
+                <tr>
+                    <td>Dupont Jean</td>
+                    <td>12/05/2023</td>
+                    <td>12:10</td>
+                    <td>5</td>
+                    <td>Pas d'allergie</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-dark btn-edit-resa">Modifier</button>
+                        <button class="btn btn-sm btn-outline-danger btn-annuler" data-bs-toggle="modal" data-bs-target="#modalAnnulation">Annuler</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Martin Sophie</td>
+                    <td>14/05/2023</td>
+                    <td>19:30</td>
+                    <td>2</td>
+                    <td>Gluten</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-dark btn-edit-resa">Modifier</button>
+                        <button class="btn btn-sm btn-outline-danger btn-annuler" data-bs-toggle="modal" data-bs-target="#modalAnnulation">Annuler</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </div>
 
 <!-- MODALE UNIQUE POUR CETTE PAGE -->
 <div class="modal fade" id="modalAnnulation" tabindex="-1">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Confirmer l'annulation ?</h5>
-        <button
-          type="button"
-          class="btn-close"
-          data-bs-dismiss="modal"
-        ></button>
-      </div>
-      <div class="modal-body">
-        <p>Vous êtes sur le point d'annuler :</p>
-        <div id="rappelResaAdmin" class="bg-light p-3 rounded">
-          <strong>Date :</strong> <span id="modalDate">12/05/2023</span><br />
-          <strong>Heure :</strong> <span id="modalHeure">12:10</span><br />
-          <strong>Personnes :</strong> <span id="modalPers">5</span><br />
-          <strong>Allergie :</strong>
-          <span id="modalAllergie">Pas d'allergie</span>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirmer l'annulation ?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Vous êtes sur le point d'annuler :</p>
+                <div id="rappelResaAdmin" class="bg-light p-3 rounded">
+                    <strong>Date :</strong> <span id="modalDate">12/05/2023</span><br />
+                    <strong>Heure :</strong> <span id="modalHeure">12:10</span><br />
+                    <strong>Personnes :</strong> <span id="modalPers">5</span><br />
+                    <strong>Allergie :</strong>
+                    <span id="modalAllergie">Pas d'allergie</span>
+                </div>
+                <small class="text-muted mt-2 d-block">Cette action est irréversible.</small>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal" id="btnGarder">Non, garder</button>
+                <button class="btn btn-danger" id="btnConfirmerAnnulation">Oui, annuler</button>
+            </div>
         </div>
-        <small class="text-muted mt-2 d-block"
-          >Cette action est irréversible.</small
-        >
-      </div>
-      <div class="modal-footer">
-        <button
-          class="btn btn-secondary"
-          data-bs-dismiss="modal"
-          id="btnGarder"
-        >
-          Non, garder
-        </button>
-        <button class="btn btn-danger" id="btnConfirmerAnnulation">
-          Oui, annuler
-        </button>
-      </div>
     </div>
-  </div>
 </div>

@@ -67,8 +67,16 @@ Projet Front stable et fonctionnel.
 **Espace administration**
 - Page `admin/carte` : interface de gestion des plats
 - Page `admin/reservations` : visualisation de toutes les réservations avec actions
-**Espace client :**
-- Page `Vos réservations` : affichage de la liste des réservations avec détails
+
+## Integration UI termine
+
+### [09/10/2025] - Formulaire d'inscription fonctionnel
+
+- Fix `router.js` : chargement dynamique du JS de page (`pathJS`) via injection de module
+- Implémentation complète de la validation dans `js/auth/signup.js`
+- Ajout des regex email et password avec feedback Bootstrap `is-valid` / `is-invalid`
+- Gestion de l'état du bouton `btn-validation-inscription` via `validateForm()`
+
 
 ## Auteur
 Mane Evionda - DWWM STUDI
