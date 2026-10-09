@@ -1,208 +1,109 @@
 <!--Big title-->
-  <div class="hero-scene text-center text-white">
-    <div class="hero-scene-content"><h1>Gestion Carte</h1></div>
-  </div>
+<div class="hero-scene text-center text-white">
+    <div class="hero-scene-content">
+        <h1>Gestion Carte</h1>
+    </div>
+</div>
 
-  <div class="container my-5">
-    <button
-      class="btn btn-primary mb-4"
-      data-bs-toggle="modal"
-      data-bs-target="#AddPlatModal"
-    >
-      + Ajouter un plat
-    </button>
+<div class="container my-5">
+    <button class="btn btn-primary mb-4" data-bs-toggle="modal" data-bs-target="#EditionPlatModal">Ajouter un plat</button>
 
     <h2 class="section-title">Les Entrées</h2>
     <div class="row row-cols-1 row-cols-md-2 g-4 mb-5">
-      <div class="col">
-        <div
-          class="menu-item"
-          data-titre="Prémices Automnales"
-          data-prix="30€"
-          data-desc="Champignons en textures, Ail des Ours."
-        >
-          <div class="menu-item-header">
-            <h3>Prémices Automnales</h3>
-            <span class="prix">30€</span>
-          </div>
-          <p class="description">Champignons en textures, Ail des Ours.</p>
-          <button
-            class="btn btn-sm btn-dark"
-            data-bs-toggle="modal"
-            data-bs-target="#EditPlatModal"
-          >
-            Modifier
-          </button>
-          <button
-            class="btn btn-sm btn-danger"
-            data-bs-toggle="modal"
-            data-bs-target="#DeletePlatModal"
-          >
-            Supprimer
-          </button>
+        <!-- Ton 1er plat comme sur photo 1 -->
+        <div class="col">
+            <div class="menu-item" data-titre="Prémices Automnales" data-prix="26€" data-desc="Champignons en textures, Ail des Ours.">
+                <div class="menu-item-header">
+                    <h4>Prémices Automnales</h4>
+                    <span class="prix">26€</span>
+                </div>
+                <p class="description">Champignons en textures, Ail des Ours.</p>
+                <button class="btn btn-sm btn-dark" data-bs-toggle="modal" data-bs-target="#EditionPlatModal">Modifier</button>
+                <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#DeletePlatModal">Supprimer</button>
+            </div>
         </div>
-      </div>
-      <div class="col">
-        <div
-          class="menu-item"
-          data-titre="Pâté de campagne"
-          data-prix="22€"
-          data-desc="Sorbet de cornichon, tuile de pain."
-        >
-          <div class="menu-item-header">
-            <h3>Pâté de campagne</h3>
-            <span class="prix">22€</span>
-          </div>
-          <p class="description">Sorbet de cornichon, tuile de pain.</p>
-          <button
-            class="btn btn-sm btn-dark"
-            data-bs-toggle="modal"
-            data-bs-target="#EditPlatModal"
-          >
-            Modifier
-          </button>
-          <button
-            class="btn btn-sm btn-danger"
-            data-bs-toggle="modal"
-            data-bs-target="#DeletePlatModal"
-          >
-            Supprimer
-          </button>
+
+        <!-- Ton 2ème plat comme sur photo 2 -->
+        <div class="col">
+            <div class="menu-item" data-titre="Pied de campagne" data-prix="28€" data-desc="Sorbet de cornichon, tuile de pain.">
+                <div class="menu-item-header">
+                    <h4>Pied de campagne</h4>
+                    <span class="prix">28€</span>
+                </div>
+                <p class="description">Sorbet de cornichon, tuile de pain.</p>
+                <button class="btn btn-sm btn-dark" data-bs-toggle="modal" data-bs-target="#EditionPlatModal">Modifier</button>
+                <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#DeletePlatModal">Supprimer</button>
+            </div>
         </div>
-      </div>
     </div>
 
-    <h2 class="section-title">Les Plats</h2>
+    <h2 class="section-title">Poisson de nos côtes</h2>
     <div class="row row-cols-1 row-cols-md-2 g-4 mb-5">
-      <div class="col">
-        <div
-          class="menu-item"
-          data-titre="Risotto aux champignons et parmesan"
-          data-prix="28€"
-        >
-          <div class="menu-item-header">
-            <h3>Risotto aux champignons</h3>
-            <span class="prix">28€</span>
-          </div>
-          <p class="description">Riz arboirio, Champignon, Parmesan.</p>
-          <button
-            class="btn btn-sm btn-dark"
-            data-bs-toggle="modal"
-            data-bs-target="#EditPlatModal"
-          >
-            Modifier
-          </button>
-          <button
-            class="btn btn-sm btn-danger"
-            data-bs-toggle="modal"
-            data-bs-target="#DeletePlatModal"
-          >
-            Supprimer
-          </button>
+        <div class="col">
+            <div class="menu-item" data-titre="Poisson de nos côtes" data-prix="36€" data-desc="Oignon grillé, émulsion d'algue, beurre blanc.">
+                <div class="menu-item-header">
+                    <h4>Poisson de nos côtes</h4>
+                    <span class="prix">36€</span>
+                </div>
+                <p class="description">Oignon grillé, émulsion d'algue, beurre blanc.</p>
+                <button class="btn btn-sm btn-dark" data-bs-toggle="modal" data-bs-target="#EditionPlatModal">Modifier</button>
+                <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#DeletePlatModal">Supprimer</button>
+            </div>
         </div>
-      </div>
-      <div class="col">
-        <div
-          class="menu-item"
-          data-titre="Poisson de nos côtes"
-          data-prix="36€"
-        >
-          <div class="menu-item-header">
-            <h3>Poisson de nos côtes</h3>
-            <span class="prix">36€</span>
-          </div>
-          <p class="description">
-            Oignon grillé, Émulsion d'aiguine, Beurre blanc.
-          </p>
-          <button
-            class="btn btn-sm btn-dark"
-            data-bs-toggle="modal"
-            data-bs-target="#EditPlatModal"
-          >
-            Modifier
-          </button>
-          <button
-            class="btn btn-sm btn-danger"
-            data-bs-toggle="modal"
-            data-bs-target="#DeletePlatModal"
-          >
-            Supprimer
-          </button>
-        </div>
-      </div>
     </div>
 
     <h2 class="section-title">Les Desserts</h2>
     <div class="row row-cols-1 row-cols-md-2 g-4 mb-5">
-      <div class="col">
-        <div class="menu-item" data-titre="Chocolat" data-prix="10€">
-          <div class="menu-item-header">
-            <h3>Chocolat</h3>
-            <span class="prix">10€</span>
-          </div>
-          <p class="description">
-            Crémeux et mousse chocolat noir, crumble cacao.
-          </p>
-          <button
-            class="btn btn-sm btn-dark"
-            data-bs-toggle="modal"
-            data-bs-target="#EditPlatModal"
-          >
-            Modifier
-          </button>
-          <button
-            class="btn btn-sm btn-danger"
-            data-bs-toggle="modal"
-            data-bs-target="#DeletePlatModal"
-          >
-            Supprimer
-          </button>
+        <div class="col">
+            <div class="menu-item" data-titre="Chocolat" data-prix="18€" data-desc="Ganache et mousse chocolat noir, crumble cacao.">
+                <div class="menu-item-header">
+                    <h4>Chocolat</h4>
+                    <span class="prix">18€</span>
+                </div>
+                <p class="description">Ganache et mousse chocolat noir, crumble cacao.</p>
+                <button class="btn btn-sm btn-dark" data-bs-toggle="modal" data-bs-target="#EditionPlatModal">Modifier</button>
+                <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#DeletePlatModal">Supprimer</button>
+            </div>
         </div>
-      </div>
     </div>
-  </div>
+</div>
 
-  <!-- MODALES -->
-  <div class="modal fade" id="EditPlatModal" tabindex="-1">
+<!-- modales-->
+<div class="modal fade" id="EditionPlatModal" tabindex="-1">
     <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">Modifier</h5>
-          <button class="btn-close" data-bs-dismiss="modal"></button>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edition Plat</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <label>Titre</label>
+                <input id="titreInput" class="form-control mb-3" type="text" />
+                <label>Description</label>
+                <textarea id="descInput" class="form-control"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-primary" id="btnSavePlat">Enregistrer</button>
+            </div>
         </div>
-        <div class="modal-body">
-          <input id="editTitre" class="form-control mb-2" /><input
-            id="editPrix"
-            class="form-control mb-2"
-          /><textarea id="editDesc" class="form-control"></textarea>
-        </div>
-        <div class="modal-footer">
-          <button class="btn btn-secondary" data-bs-dismiss="modal">
-            Annuler</button
-          ><button class="btn btn-primary" id="btnSavePlat">Enregistrer</button>
-        </div>
-      </div>
     </div>
-  </div>
+</div>
 
-  <div class="modal fade" id="DeletePlatModal" tabindex="-1">
+<div class="modal fade" id="DeletePlatModal" tabindex="-1">
     <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">Supprimer ?</h5>
-          <button class="btn-close" data-bs-dismiss="modal"></button>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Supprimer ?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Voulez-vous supprimer <strong id="deletePlatName"></strong> ?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-danger" id="btnConfirmDeletePlat">Supprimer</button>
+            </div>
         </div>
-        <div class="modal-body">
-          Supprimer <strong id="deletePlatNom"></strong> ?
-        </div>
-        <div class="modal-footer">
-          <button class="btn btn-secondary" data-bs-dismiss="modal">
-            Annuler</button
-          ><button class="btn btn-danger" id="btnConfirmerDeletePlat">
-            Supprimer
-          </button>
-        </div>
-      </div>
     </div>
-  </div>
 </div>

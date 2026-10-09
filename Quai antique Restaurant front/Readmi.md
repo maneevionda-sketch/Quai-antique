@@ -77,6 +77,26 @@ Projet Front stable et fonctionnel.
 - Ajout des regex email et password avec feedback Bootstrap `is-valid` / `is-invalid`
 - Gestion de l'état du bouton `btn-validation-inscription` via `validateForm()`
 
+## [10/10/2025] - Gestion connexion et rôles
+
+- Fix "route.js" : harmonisation "titre" (avant "title"), correction "this.titre = titre"
+- Fix "index.html" : ordre de chargement, "bootstrap.bundle.min.js" avant "Router/router.js"
+- Fix "router.js" : correction "undefined - Quai Antique" -> "home - Quai Antique" via "route.titre"
+
+**Auth / Connexion**
+- Implementation de "getCookie / setCookie / eraseCookie"
+- Fonctions "getToken / setToken / getRole / setRole / isConnected"
+- Gestion "btnDeconnexion" : suppression cookies + redirection "/"
+
+**Affichage selon rôle**
+- Implementation "showAndHideElementsForRoles()" avec "data-show"
+- Gestion "disconnected / connected / admin / client" avec "d-none"
+
+**Routage**
+- Fix "fetchHTML()" + "normalizePath()" pour éviter page grise vide sur "127.0.0.1:5500"
+- Projet Front stable et fonctionnel
+
+
 
 ## Auteur
 Mane Evionda - DWWM STUDI
