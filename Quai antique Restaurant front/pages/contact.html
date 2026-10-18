@@ -4,3 +4,30 @@
         <h1>Contact</h1>
     </div>
 </div>
+<div class="container my-5">
+    <form id="formContact" novalidate>
+        <div class="mb-3">
+            <label for="nomContact" class="form-label">Nom</label>
+            <input type="text" class="form-control" id="nomContact" required />
+            <div class="invalid-feedback">Nom obligatoire</div>
+        </div>
+        <div class="mb-3">
+            <label for="emailContact" class="form-label">Email</label>
+            <input type="email" class="form-control" id="emailContact" required />
+            <div class="invalid-feedback">Email invalide</div>
+        </div>
+        <div class="mb-3">
+            <label for="sujetContact" class="form-label">Sujet</label>
+            <input type="text" class="form-control" id="sujetContact" required />
+            <div class="invalid-feedback">Sujet obligatoire</div>
+        </div>
+        <div class="mb-3">
+            <label for="messageContact" class="form-label">Message</label>
+            <textarea class="form-control" id="messageContact" rows="4" required></textarea>
+            <div class="invalid-feedback">Message obligatoire (10 caractères mini)</div>
+        </div>
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary">Envoyer</button>
+        </div>
+    </form>
+</div>

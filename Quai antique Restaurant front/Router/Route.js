@@ -1,9 +1,10 @@
+// Ce fichier définit la classe Route
 export default class Route {
-    constructor(url, titre, pathHtml, pathJS = "", authorize = []) {
+    constructor(url, title, pathHtml, pathJs = "", authorize = []) {
         this.url = url;
-        this.titre = titre;
+        this.title = title;
         this.pathHtml = pathHtml;
-        this.pathJS = pathJS;
+        this.pathJs = pathJs;
         this.authorize = authorize;
     }
 }

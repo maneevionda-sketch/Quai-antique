@@ -1,25 +1,33 @@
 import Route from "./route.js";
 
-// Définition des routes
+// Le tableau de toutes les routes de l'application
 export const allRoutes = [
-    new Route("/", "home", "/pages/home.html"),
-    new Route("/home", "home", "/pages/home.html"),
-    new Route("/galerie", "La galerie", "/pages/galerie.html"),
-    new Route("/carte", "La carte", "/pages/carte.html"),
-    new Route("/signin", "Connexion", "/pages/auth/signin.html", "/js/auth/signin.js"),
-    new Route("/signup", "Inscription", "/pages/auth/signup.html", "/js/auth/signup.js"),
-    new Route("/account", "Mon compte", "/pages/auth/account.html"),
-    new Route("/editPassword", "Changement de mot de passe", "/pages/auth/editpassword.html"),
-    new Route("/allResa", "Vos réservations", "/pages/reservation/allResa.html"),
-    new Route("/reservation", "Réserver", "/pages/reservation/reserver.html"),
-    new Route("/reserver", "Réserver", "/pages/reservation/reserver.html"),
-    // --- Admin ---
-    new Route("/admin/carte", "Gestion Carte", "/pages/admin/carte.html", "/js/admin/carte.js"),
-    new Route("/admin/reservations", "Admin Réservations", "/pages/admin/reservations.html"),
+    new Route("/", "Accueil - Quai Antique", "/pages/home.html", "", []),
+    new Route("/galerie", "Galerie", "/pages/galerie.html", "", []),
+    new Route("/carte", "La carte", "/pages/carte.html", "", []),
+    new Route("/contact", "Contact", "/pages/contact.html", "/pages/contact.js", []),
+
+    // Visiteur déconnecté - Connexion / Inscription
+    new Route("/signin", "Connexion", "/pages/auth/signin.html", "/pages/auth/signin.js", ["disconnected"]),
+    new Route("/signup", "Inscription", "/pages/auth/signup.html", "/pages/auth/signup.js", ["disconnected"]),
+
+    // Visiteur connecté - Mon compte / Changer mot de passe
+    new Route("/account", "Mon compte", "/pages/auth/account.html", "/pages/auth/account.js", ["client", "admin", "leader"]),
+    new Route("/editPassword", "Changer mot de passe", "/pages/auth/editPassword.html", "/pages/auth/editPassword.js", ["client", "admin", "leader"]),
+
+    // Visiteur client - Réservation
+    new Route("/allResa", "Mes réservations", "/pages/reservation/allResa.html", "/pages/reservation/allResa.js", ["client"]),
+    new Route("/reserver", "Réserver", "/pages/reservation/reserver.html", "/pages/reservation/reserver.js", ["client"]),
+
+    // Visiteur leader - Espace leader
+    new Route("/admin", "Espace leader", "/pages/admin/admin.html", "/pages/admin/admin.js", ["leader"]),
+
+    // Visiteur admin - Administration carte
+    new Route("/admin/carte", "Gérer la carte", "/pages/admin/carte.html", "/pages/admin/carte.js", ["admin"]),
 ];
 
-// Titre de base du site
-export const websiteName = "Quai Antique";
+// La route 404
+export const route404 = new Route("404", "Page Introuvable", "/pages/404.html", "", []);
 
-// Ne pas oublier la page 404
-export const route404 = new Route("404", "Page Introuvable", "/pages/404.html");
+// Le nom du site
+export const websiteName = "Quai Antique";

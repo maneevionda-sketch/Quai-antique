@@ -1,246 +1,140 @@
-import { allRoutes, websiteName, route404 } from "./allRoutes.js";
+import { allRoutes, route404, websiteName } from "./allRoutes.js";
 
-const MAIN_ID = "main-page";
-const HEADER_ID = "header";
+// Fonction qui récupère la route selon l'URL
+const getRouteByUrl = (url) => {
+    let cleanUrl = url.split("?")[0].split("#")[0];
+    if (cleanUrl == "" || cleanUrl == "/index.html") cleanUrl = "/";
+    if (cleanUrl != "/" && cleanUrl.endsWith("/")) cleanUrl = cleanUrl.slice(0, -1);
+    return allRoutes.find((route) => route.url === cleanUrl);
+};
 
-// ajout des COOKIES
-const tokenCookieName = "accesstoken";
-const RoleCookieName = "role";
+// Fonction pour gérer les autorisations
+const checkAuthorize = (route) => {
+    const token = localStorage.getItem("token") || localStorage.getItem("accesstoken");
+    const role = localStorage.getItem("role"); // client, admin, leader
 
-function setCookie(name, value, days) {
-    var expires = "";
-    if (days) {
-        var date = new Date();
-        date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
-        expires = "; expires=" + date.toUTCString();
+    // Si la route demande d'être disconnected et qu'on est connecté -> accueil
+    if (route.authorize.includes("disconnected") && token) {
+        window.location.replace("/");
+        return false;
     }
-    document.cookie = name + "=" + (value || "") + expires + "; path=/";
-}
-
-function getCookie(name) {
-    var nameEQ = name + "=";
-    var ca = document.cookie.split(";");
-    for (var i = 0; i < ca.length; i++) {
-        var c = ca[i];
-        while (c.charAt(0) == " ") c = c.substring(1, c.length);
-        if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+    // Si la route demande d'être connecté et qu'on ne l'est pas -> signin
+    if (route.authorize.includes("connected") && !token) {
+        window.location.replace("/signin");
+        return false;
     }
-    return null;
-}
+    // Si la route demande un rôle spécifique et qu'on ne l'a pas -> accueil
+    if (route.authorize.length > 0 && !route.authorize.includes("disconnected") && !route.authorize.includes("connected")) {
+        if (!token || !route.authorize.includes(role)) {
+            window.location.replace("/");
+            return false;
+        }
+    }
+    return true;
+};
 
-function eraseCookie(name) {
-    document.cookie = name + "=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;";
-}
-
-function getToken() {
-    return getCookie(tokenCookieName);
-}
-
-function setToken(token) {
-    setCookie(tokenCookieName, token, 7);
-}
-
-function getRole() {
-    return getCookie(RoleCookieName);
-}
-
-function isConnected() {
-    return getToken() != null && getToken() != undefined;
-}
-
-window.setCookie = setCookie;
-window.getCookie = getCookie;
-window.eraseCookie = eraseCookie;
-window.getToken = getToken;
-window.setToken = setToken;
-window.getRole = getRole;
-window.isConnected = isConnected;
-window.RoleCookieName = RoleCookieName;
-window.tokenCookieName = tokenCookieName;
-
-function showAndHideElementsForRoles() {
-    const userConnected = isConnected();
-    const role = getRole();
+// Fonction pour afficher/cacher les liens selon si on est connecté
+const showAndHideElementsForRoles = () => {
+    const token = localStorage.getItem("token") || localStorage.getItem("accesstoken");
+    const role = localStorage.getItem("role");
     document.querySelectorAll("[data-show]").forEach((element) => {
-        switch (element.dataset.show) {
-            case "disconnected":
-                if (userConnected) element.classList.add("d-none");
-                else element.classList.remove("d-none");
-                break;
-            case "connected":
-                if (!userConnected) element.classList.add("d-none");
-                else element.classList.remove("d-none");
-                break;
-            case "admin":
-                if (!role || role.toLowerCase() != "admin") element.classList.add("d-none");
-                else element.classList.remove("d-none");
-                break;
-            case "client":
-                if (!role || role.toLowerCase() != "client") element.classList.add("d-none");
-                else element.classList.remove("d-none");
-                break;
-        }
+        const showType = element.getAttribute("data-show");
+        let visible = false;
+        if (showType == "disconnected" && !token) visible = true;
+        if (showType == "connected" && token) visible = true;
+        if (showType == "role" && token) visible = true;
+        if (showType == "client" && role == "client") visible = true;
+        if (showType == "admin" && role == "admin") visible = true;
+        if (showType == "leader" && role == "leader") visible = true;
+        if (visible) element.classList.remove("d-none");
+        else element.classList.add("d-none");
     });
-}
-
-// Normalise l'URL : "/" et "/index.html" -> "/", et retire le "/" final
-const normalizePath = (path) => {
-    if (path == "/" || path == "/index.html") return "/";
-    return path.length > 1 ? path.replace(/\/$/, "") : path;
 };
 
-// Trouve la route correspondante, sinon renvoie la 404
-const getRoute = (path) => allRoutes.find((route) => route.url == path) || route404;
-
-// Récupère un fichier HTML
-const fetchHTML = async (url) => {
-    const response = await fetch(url);
-    if (!response.ok) {
-        throw new Error(`Erreur ${response.status} : ${response.statusText}`);
-    }
-    return response.text();
-};
-
-// Charge le navbar
+// Fonction qui charge le header
 const loadHeader = async () => {
-    const header = document.getElementById(HEADER_ID);
+    const headerElement = document.getElementById("header");
+    if (!headerElement) return;
     try {
-        header.innerHTML = await fetchHTML("/partials/header.html");
-
-        // FIX : on écoute les 2 ids pour que Déconnexion marche toujours
-        const btnDeconnexion = document.getElementById("btnDeconnexion") || document.getElementById("signoutBtn");
-        if (btnDeconnexion) {
-            btnDeconnexion.addEventListener("click", (e) => {
-                e.preventDefault();
-                eraseCookie(tokenCookieName);
-                eraseCookie(RoleCookieName);
-                window.location.href = "/";
-            });
-        }
+        const response = await fetch("/partials/header.html");
+        if (!response.ok) throw new Error("header.html not found");
+        const html = await response.text();
+        headerElement.innerHTML = html;
+        // On met à jour le menu une fois le header chargé
         showAndHideElementsForRoles();
-    } catch (error) {
-        console.error("Erreur lors du chargement du header :", error);
-        header.innerHTML = `<p style="color:red;">Erreur header</p>`;
+        attachNavEvents();
+    } catch (e) {
+        console.error("Erreur chargement header :", e);
     }
 };
 
-const handleLocation = async () => {
-    // Met l'URL affichée au propre (ex: /index.html -> /)
-    let path = window.location.pathname;
-    const currentPath = normalizePath(path);
-    if (path != currentPath) {
-        window.history.replaceState({}, "", currentPath);
-        path = currentPath;
-    }
-
-    const route = getRoute(path);
-    const main = document.getElementById(MAIN_ID);
-
+// Fonction qui charge le contenu de la page
+const loadContentPage = async () => {
     try {
-        main.innerHTML = await fetchHTML(route.pathHtml);
+        // On récupère la route actuelle
+        let actualRoute = getRouteByUrl(window.location.pathname);
+        // Si aucune route trouvée -> on prend la 404
+        if (!actualRoute) actualRoute = route404;
+        // On vérifie les autorisations avant de charger
+        if (actualRoute.url != "404" && !checkAuthorize(actualRoute)) return;
 
-        // Charge le JS spécifique à la page si défini dans allRoutes
-        if (route.pathJS) {
-            const oldScript = document.getElementById("page-script");
+        const response = await fetch(actualRoute.pathHtml);
+        if (!response.ok) throw new Error(`Fichier non trouvé: ${actualRoute.pathHtml}`);
+        const html = await response.text();
+        document.getElementById("main-page").innerHTML = html;
+        // On charge le titre de la page
+        document.title = actualRoute.title + " - " + websiteName;
+
+        // Si la route a un fichier JS, on le charge
+        if (actualRoute.pathJs != "") {
+            const oldScript = document.getElementById("route-js");
             if (oldScript) oldScript.remove();
-            const script = document.createElement("script");
-            script.id = "page-script";
-            script.type = "module";
-            script.src = route.pathJS;
-            document.body.appendChild(script);
+            const scriptTag = document.createElement("script");
+            scriptTag.setAttribute("type", "module");
+            scriptTag.setAttribute("id", "route-js");
+            // FIX : le ?v= force le navigateur à ré-exécuter le module
+            scriptTag.setAttribute("src", actualRoute.pathJs + "?v=" + Date.now());
+            document.body.appendChild(scriptTag);
         }
-
-        // Affiche la bonne image dans le modale de suppression galerie
-        const deletePhotoModal = document.getElementById("deletePhotoModal");
-        if (deletePhotoModal) {
-            deletePhotoModal.addEventListener("show.bs.modal", (event) => {
-                const button = event.relatedTarget;
-                const titre = button.getAttribute("data-titre");
-                const image = button.getAttribute("data-image");
-                deletePhotoModal.querySelector("#deleteTitre").textContent = titre;
-                deletePhotoModal.querySelector("#deleteImage").src = image;
-            });
-        }
-
-        // --- MODAL ANNULATION RESERVATION ---
-        const annulationModal = document.getElementById("modalAnnulation");
-        if (annulationModal) {
-            annulationModal.addEventListener("show.bs.modal", (event) => {
-                const button = event.relatedTarget;
-                const item = button.closest(".reservation-item");
-                if (!item) return;
-                annulationModal.querySelector("#modalDate").textContent = item.dataset.date || "";
-                annulationModal.querySelector("#modalHeure").textContent = item.dataset.heure || "";
-                annulationModal.querySelector("#modalPersonne").textContent = item.dataset.personne || "";
-                annulationModal.querySelector("#modalAllergie").textContent = item.dataset.allergie || "";
-                annulationModal.dataset.idResa = item.dataset.id;
-            });
-        }
-
-        const btnConfirmerAnnulation = document.getElementById("btnConfirmerAnnulation");
-        if (btnConfirmerAnnulation) {
-            btnConfirmerAnnulation.addEventListener("click", () => {
-                const modal = document.getElementById("modalAnnulation");
-                const item = document.querySelector(`[data-id="${modal.dataset.idResa}"]`);
-                if (item) {
-                    item.remove();
-                    bootstrap.Modal.getInstance(modal)?.hide();
-                }
-            });
-        }
-
-        document.title = `${route.titre || "Accueil"} - ${websiteName}`;
-        window.scrollTo(0, 0);
-
-        // met à jour Connexion / Déconnexion
         showAndHideElementsForRoles();
-    } catch (error) {
-        console.error("Erreur lors du chargement de la page :", error);
-        main.innerHTML = "<p>Impossible de charger cette page.</p>";
+    } catch (e) {
+        console.error("Erreur lors du chargement de la page :", e);
+        document.getElementById("main-page").innerHTML = "<p class='text-center text-danger'>Erreur lors du chargement de la page.</p>";
     }
 };
 
-// Gère les clics sur les liens internes du navbar
+// Déconnexion simulée : on efface la session et on retourne à l'accueil
+const signout = () => {
+    ["token", "accesstoken", "role", "user"].forEach((k) => localStorage.removeItem(k));
+    window.location.replace("/");
+};
+
+// Fonction pour gérer le clic sur un lien - évite le rechargement de page
 const routeEvent = (event) => {
-    // Laisse le navigateur gérer Ctrl/Cmd+clic, clic molette, etc.
-    if (event.defaultPrevented || event.button != 0) return;
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    // Récupère le lien même si on clique sur un élément à l'intérieur
-    const link = event.target.closest("a");
-    if (!link) return;
-    // Ignore les liens externes, target="_blank", téléchargements et ancres
-    const url = new URL(link.href, window.location.origin);
-    if (url.origin != window.location.origin) return;
-    if (link.target == "_blank" || link.hasAttribute("download")) return;
-    if (link.getAttribute("href") == "#") {
-        event.preventDefault();
-        return;
-    }
-    if (url.pathname == window.location.pathname) {
-        event.preventDefault();
-        return;
-    }
-
+    event = event || window.event;
     event.preventDefault();
-    // Change l'URL sans recharger la page
-    if (url.pathname != window.location.pathname) {
-        window.history.pushState({}, "", url.pathname + url.search + url.hash);
+    const target = event.target.closest("a");
+    if (!target) return;
+
+    // Clic sur "Déconnexion" : on vide la session et on s'arrête là
+    if (target.id === "btn-signout") {
+        signout();
+        return;
     }
-    // Charge la nouvelle page
-    handleLocation();
+
+    const url = new URL(target.href);
+    window.history.pushState({}, "", url.pathname);
+    loadContentPage();
 };
 
-// Un seul écouteur pour tous les liens (délégation d'événements)
-document.addEventListener("click", routeEvent);
-// Boutons précédent / suivant du navigateur
-window.addEventListener("popstate", handleLocation);
-// Initialisation
-document.addEventListener("DOMContentLoaded", () => {
-    loadHeader();
-    handleLocation();
-});
-
-window.navigateTo = (path) => {
-    history.pushState({}, "", path);
-    window.dispatchEvent(new PopStateEvent("popstate"));
+const attachNavEvents = () => {
+    document.querySelectorAll("header a").forEach((a) => {
+        a.removeEventListener("click", routeEvent);
+        a.addEventListener("click", routeEvent);
+    });
 };
+
+window.onpopstate = loadContentPage;
+loadHeader();
+loadContentPage();
+window.routeEvent = routeEvent;

@@ -9,15 +9,15 @@ Site vitrine pour la présentation du restaurant, ses menus et sa galerie, avec 
 ## Maquettage
 - Wireframes à la main (basse fidélité)
 - Zoning réalisé sur diagrams.net
-- Dossier : `docs/Dossier_Maquettage_Quai_Antique.pdf` et `docs/use-case-quai-antique.pdf`
+- Dossier : docs/Dossier_Maquettage_Quai_Antique.pdf et docs/use-case-quai-antique.pdf
 
 ## Charte graphique
-- **Titres :** Montserrat
-- **Textes :** Hind Madurai
-- **Couleurs :** #392C1E (marron), #906427 (or), #B6AC97 (beige), #8B2D3B (rouge)
+- Titres : Montserrat
+- Textes : Hind Madurai
+- Couleurs : #392C1E (marron), #906427 (or), #B6AC97 (beige), #BB2D3B (rouge)
 
 ## Stack technique
-- Front : HTML5 / SCSS / Bootstrap 5 / JavaScript
+- Front : HTML / SCSS / Bootstrap 5 / JavaScript
 - Router : Vanilla JS SPA
 - Gestion de projet : Git / GitHub
 
@@ -28,75 +28,79 @@ Site vitrine pour la présentation du restaurant, ses menus et sa galerie, avec 
 - Contact / Réservation
 - Connexion / Inscription
 
-## Installation
-1. Cloner le repo : `git clone ...`
-2. `npm install`
-3. Lancer Live Sass Compiler (Watching...) + Live Server sur `index.html`
+## 06/10/2026 - Stabilisation Front
+1. Fix Hero affiché sur toutes les pages
+Déplacement du bloc hero-scene de index.html vers les pages concernées (home.html, signin.html).
+2. Fix Galerie : boutons Edit / Delete au hover
+Refactor SCSS : imbrication corrigée dans .gallery-item + gestion du hover + recompilation CSS. Suppression de l'ancien bloc .img-card.
 
-## 06/10/2025 - Stabilisation Front
-
-**4. Fix Hero affiché sur toutes les pages**
-Déplacement du bloc `hero-scene` de `index.html` vers les pages concernées (`home.html`, `signin.html`).
-
-**2. Fix Galerie : boutons Edit / Delete au hover**
-Refactor SCSS : imbrication corrigée dans `.gallery-item` + gestion du hover + recompilation CSS. Suppression de l'ancien bloc `.img-card`.
-
-## 07/10/2025 - Galerie dynamique
-
-**Modales Galerie**
+## 07/10/2026 - Galerie dynamique
+Modales Galerie
 - Intégration de 2 modales Bootstrap 5 :
-    - `EditionPhotoModal` : création / édition d'une photo
-    - `DeletePhotoModal` : confirmation de suppression
+  - EditionPhotoModal : création / édition d'une photo
+  - DeletePhotoModal : confirmation de suppression
 - Ajout du bouton "Ajouter une photo"
-
-**Logique Front**
-- Implémentation de `js/galerie.js` : rendu dynamique de la galerie (ajout, édition, suppression côté front)
-
+Logique Front
+- Implémentation de js/galerie.js : rendu dynamique de la galerie (ajout, édition, suppression côté front)
 Projet Front stable et fonctionnel.
 
-## 08/10/2025 - Correctifs UI & Gestion
-
-**Navigation**
+## 08/10/2026 - Correctifs UI & Gestion
+Navigation
 - Fix header : suppression des caractères parasites affichés sur toutes les pages
-- Fix CTA principal : le bouton Réserver du hero pointait vers `/reserver` (404), corrigé vers `/allResa`
+- Fix CTA principal : le bouton Réserver du hero pointait vers /reserver (404), corrigé vers /allResa
 - Harmonisation des liens Réserver sur l'ensemble du site
+Espace client
+- Page Vos réservations : affichage de la liste des réservations avec détails
+Espace administration
+- Page admin/carte : interface de gestion des plats
+- Page admin/reservations : visualisation de toutes les réservations avec actions
+Intégration UI terminée
 
-**Espace client**
-- Page `Vos réservations` : affichage de la liste des réservations avec détails
+## 09/10/2026 - Formulaire d'inscription fonctionnel
+- Fix router.js : chargement dynamique du JS de page (pathJS) via injection de module
+- Implémentation complète de la validation dans js/auth/signup.js
+- Ajout des regex email et password avec feedback Bootstrap is-valid / is-invalid
+- Gestion de l'état du bouton btn-validation-inscription via validateForm()
 
-**Espace administration**
-- Page `admin/carte` : interface de gestion des plats
-- Page `admin/reservations` : visualisation de toutes les réservations avec actions
+## 10/10/2026 - Gestion connexion et rôles
+- Fix route.js : harmonisation titre (avant title), correction this.titre = titre
+- Fix index.html : ordre de chargement, bootstrap.bundle.min.js avant Router/router.js
+- Fix router.js : correction undefined - Quai Antique -> home - Quai Antique via route.titre
+Auth / Connexion
+- Implémentation de getCookie / setCookie / eraseCookie
+- Fonctions getToken / setToken / getRole / setRole / isConnected
+- Gestion btnDeconnexion : suppression cookies + redirection /
+Affichage selon rôles
+- Implémentation showAndHideElementsForRoles() avec data-show
+- Gestion disconnected / connected / admin / client avec d-none
+Routage
+- Fix fetchHTML() + normalizePath() pour éviter page grise vide sur 127.0.0.1:5500
+Projet Front stable et fonctionnel.
 
-## Integration UI termine
+## Fonctionnalités (partie front)
+- Pages publiques : accueil, galerie, carte, contact
+- Inscription et connexion avec validation des champs
+- Menu qui change selon le rôle (visiteur, client, admin, leader)
+- Espace administrateur : ajouter, modifier et supprimer un plat de la carte
+- Déconnexion
 
-### [09/10/2025] - Formulaire d'inscription fonctionnel
+## Lancer le projet
+1. Ouvrir le dossier dans VS Code
+2. Dans le terminal : npm install
+3. Lancer : npx live-server --entry-file=index.html --port=5500
+4. Ouvrir http://127.0.0.1:5500
 
-- Fix `router.js` : chargement dynamique du JS de page (`pathJS`) via injection de module
-- Implémentation complète de la validation dans `js/auth/signup.js`
-- Ajout des regex email et password avec feedback Bootstrap `is-valid` / `is-invalid`
-- Gestion de l'état du bouton `btn-validation-inscription` via `validateForm()`
+## Comptes de test
+Le back-end n'est pas encore développé : la connexion est simulée avec le localStorage.
 
-## [10/10/2025] - Gestion connexion et rôles
+| Rôle   | Email           | Mot de passe |
+|--------|-----------------|--------------|
+| Client | test@email.fr   | 123          |
+| Admin  | admin@email.fr  | 123          |
 
-- Fix "route.js" : harmonisation "titre" (avant "title"), correction "this.titre = titre"
-- Fix "index.html" : ordre de chargement, "bootstrap.bundle.min.js" avant "Router/router.js"
-- Fix "router.js" : correction "undefined - Quai Antique" -> "home - Quai Antique" via "route.titre"
-
-**Auth / Connexion**
-- Implementation de "getCookie / setCookie / eraseCookie"
-- Fonctions "getToken / setToken / getRole / setRole / isConnected"
-- Gestion "btnDeconnexion" : suppression cookies + redirection "/"
-
-**Affichage selon rôle**
-- Implementation "showAndHideElementsForRoles()" avec "data-show"
-- Gestion "disconnected / connected / admin / client" avec "d-none"
-
-**Routage**
-- Fix "fetchHTML()" + "normalizePath()" pour éviter page grise vide sur "127.0.0.1:5500"
-- Projet Front stable et fonctionnel
-
-
+## Limites actuelles
+- Pas de back-end : les comptes et les plats modifiés ne sont pas sauvegardés dans une base de données
+- Les plats modifiés dans l'admin disparaissent au rechargement de la page
 
 ## Auteur
 Mane Evionda - DWWM STUDI
