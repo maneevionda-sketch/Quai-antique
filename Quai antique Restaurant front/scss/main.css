@@ -1,5 +1,4 @@
 @charset "UTF-8";
-@import url("../node_modules/bootstrap-icons/font/bootstrap-icons.css");
 /*!
  * Bootstrap  v5.3.8 (https://getbootstrap.com/)
  * Copyright 2011-2025 The Bootstrap Authors
@@ -12088,15 +12087,26 @@ main {
   opacity: 1;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item img,
+  .gallery-item .gallery-overlay,
+  .gallery-item .action-image-buttons {
+    transition: none;
+  }
+  .gallery-item:hover img {
+    transform: none;
+  }
+}
 * {
-  overflow-wrap: break-word;
-  word-break: break-word;
+  overflow-wrap: anywhere;
+  word-break: normal;
   min-width: 0;
 }
 
 .menu-item {
   padding: 1.5rem;
   border-bottom: 1px solid #ddd;
+  position: relative;
 }
 .menu-item .menu-item-header {
   display: flex;
@@ -12118,6 +12128,16 @@ main {
   color: #666;
   font-style: italic;
 }
+.menu-item .admin-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.menu-item:hover .admin-actions {
+  opacity: 1;
+}
 
 .section-title {
   text-align: center;
@@ -12129,20 +12149,6 @@ main {
   display: block;
   color: black;
   padding: 10px;
-}
-
-.menu-item {
-  position: relative;
-}
-.menu-item .admin-actions {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  opacity: 0;
-  transition: 0.2s;
-}
-.menu-item:hover .admin-actions {
-  opacity: 1;
 }
 
 .prix {
@@ -12183,5 +12189,11 @@ main {
   to {
     transform: translateY(0);
     opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-admin-content,
+  .modal-content {
+    animation: none;
   }
 }/*# sourceMappingURL=main.css.map */

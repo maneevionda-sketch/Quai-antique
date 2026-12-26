@@ -1,27 +1,12 @@
 // Import des fonctions de validation
-import { validateRequired, showError, clearValidation } from "/js/validation.js";
+import { validateRequired, showError, clearValidation } from "/js/validation.js";//NOSONAR
+import { apiUrl, setToken, setCookie, RoleCookieName } from "/js/script.js";//NOSONAR
 
 const form = document.getElementById("signinForm");
+const emailInput = document.getElementById("EmailInput");
+const passwordInput = document.getElementById("PasswordInput");
 
 if (form) {
-    const emailInput = document.getElementById("EmailInput");
-    const passwordInput = document.getElementById("PasswordInput");
-
-    // SIMULATION : comptes de test (à supprimer avec le back)
-    const DEMO_USERS = [
-        { email: "test@email.fr", password: "123", role: "client" },
-        { email: "admin@email.fr", password: "123", role: "admin" },
-    ];
-
-    // Comptes créés via l'inscription
-    const getUsers = () => {
-        try {
-            return JSON.parse(localStorage.getItem("users")) || [];
-        } catch {
-            return [];
-        }
-    };
-
     form.addEventListener("submit", (e) => {
         e.preventDefault(); // Pas de rechargement
         clearValidation(form);
@@ -39,23 +24,47 @@ if (form) {
             return;
         }
 
-        // On cherche le compte dans les comptes de test + les inscrits
-        const user = [...DEMO_USERS, ...getUsers()].find((u) => u.email === email && u.password === password);
-
-        // Compte introuvable : un seul message sous le mot de passe
-        if (!user) {
-            emailInput.classList.add("is-invalid");
-            showError(passwordInput, "Identifiants invalides");
-            return;
-        }
-
-        // Connexion simulée : le routeur lit "token" et "role"
-        localStorage.setItem("token", "fake-token");
-        localStorage.setItem("accesstoken", "fake-token");
-        localStorage.setItem("role", user.role);
-        localStorage.setItem("user", JSON.stringify({ email: user.email, role: user.role }));
-
-        // Retour à l'accueil (le header se recharge selon le rôle)
-        window.location.href = "/";
+        // Connexion au back
+        checkCredentials();
     });
+}
+function checkCredentials() {
+    let myHeaders = new Headers();
+    myHeaders.append("Content-Type", "application/json");
+
+    let raw = JSON.stringify({
+        username: emailInput.value.trim(),
+        password: passwordInput.value,
+    });
+
+    let requestOptions = {
+        method: "POST",
+        headers: myHeaders,
+        body: raw,
+        redirect: "follow",
+    };
+
+    fetch(apiUrl + "login", requestOptions)
+        .then((response) => {
+            if (response.ok) {
+                return response.json();
+            } else {
+                emailInput.classList.add("is-invalid");
+                showError(passwordInput, "Identifiants invalides");
+            }
+        })
+        .then((result) => {
+            // result vide si le back a refusé : on ne continue pas
+            if (!result) return;
+
+            const token = result.apiToken;
+            setToken(token);
+            //placer ce token en cookie
+
+            setCookie(RoleCookieName, result.roles[0], 7);
+            // On garde l'email pour la page "Mon compte"
+            setCookie("user", result.user, 7);
+            window.location.replace("/");
+        })
+        .catch((error) => console.log("error", error));
 }

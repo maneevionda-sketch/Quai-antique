@@ -1,5 +1,6 @@
 @use "custom";
-@import url("../node_modules/bootstrap-icons/font/bootstrap-icons.css");
+
+
 
 //pour le style de html.
 html {
@@ -127,16 +128,31 @@ main {
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .gallery-item {
+        img,
+        .gallery-overlay,
+        .action-image-buttons {
+            transition: none;
+        }
+
+        &:hover img {
+            transform: none;
+        }
+    }
+}
+
 //pour la page de la carte
 * {
-    overflow-wrap: break-word;
-    word-break: break-word;
+    overflow-wrap: anywhere;
+    word-break: normal;
     min-width: 0;
 }
 
 .menu-item {
     padding: 1.5rem;
     border-bottom: 1px solid #ddd;
+    position: relative;
 
     .menu-item-header {
         display: flex;
@@ -161,6 +177,18 @@ main {
         color: #666;
         font-style: italic;
     }
+
+    .admin-actions {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+
+    &:hover .admin-actions {
+        opacity: 1;
+    }
 }
 
 .section-title {
@@ -174,23 +202,6 @@ main {
         display: block;
         color: black;
         padding: 10px;
-    }
-}
-
-// admin Modales
-.menu-item {
-    position: relative;
-
-    .admin-actions {
-        position: absolute;
-        top: 8px;
-        right: 8px;
-        opacity: 0;
-        transition: 0.2s;
-    }
-
-    &:hover .admin-actions {
-        opacity: 1;
     }
 }
 
@@ -233,5 +244,12 @@ main {
     to {
         transform: translateY(0);
         opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-admin-content,
+    .modal-content {
+        animation: none;
     }
 }

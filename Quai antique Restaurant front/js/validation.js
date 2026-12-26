@@ -2,7 +2,15 @@
 
 // Email : un "@" et un point, sans espaces (trim retire les espaces autour)
 export const validateEmail = (email) => {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+    const value = email.trim();
+    const atIndex = value.indexOf("@");
+    const dotIndex = value.indexOf(".", atIndex + 1);
+
+    return atIndex > 0
+        && atIndex === value.lastIndexOf("@")
+        && dotIndex > atIndex + 1
+        && dotIndex < value.length - 1
+        && !/\s/.test(value);
 };
 
 // Champ obligatoire : non vide une fois les espaces retirés

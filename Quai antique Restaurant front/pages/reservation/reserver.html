@@ -1,4 +1,4 @@
-<!---Big title -->
+<!-----big title----->
 <div class="hero-scene text-center text-white">
     <div class="hero-scene-content">
         <h1>Réserver une table</h1>
@@ -6,26 +6,33 @@
 </div>
 
 <div class="container my-5">
+    <!-- AJOUT : zone d'affichage du message de confirmation ou d'erreur (rempli par reserver.js) -->
+    <div id="alertReservation"></div>
+
     <!-- Formulaire de réservation -->
     <form id="formReservation">
         <div class="mb-3">
             <label for="dateInput" class="form-label">Date</label>
             <input type="date" class="form-control" id="dateInput" />
         </div>
+
         <div class="mb-3">
             <label for="heureInput" class="form-label">Heure</label>
             <input type="time" class="form-control" id="heureInput" />
         </div>
+
         <div class="mb-3">
             <label for="personnesInput" class="form-label">Nombre de personnes</label>
             <input type="number" class="form-control" id="personnesInput" />
         </div>
+
         <div class="mb-3">
             <label for="allergieInput" class="form-label">Allergies</label>
             <input type="text" class="form-control" id="allergieInput" />
         </div>
+
         <div class="text-center">
-            <button type="button" class="btn btn-primary" id="btnReserver">Réserver</button>
+            <button type="submit" class="btn btn-primary" id="btnReserver">Réserver</button>
         </div>
     </form>
 </div>

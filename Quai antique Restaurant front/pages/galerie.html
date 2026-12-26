@@ -7,103 +7,31 @@
 
 <div class="container galerie-container">
     <div class="text-center my-3">
-        <button type="button" class="btn btn-dark btn-galerie" data-bs-toggle="modal" data-bs-target="#EditionPhotoModal">Ajouter une photo</button>
+        <button type="button" class="btn btn-dark btn-galerie" data-bs-toggle="modal" data-bs-target="#EditionPhotoModal">
+            Ajouter une photo
+        </button>
     </div>
 
-    <div class="row row-cols-2 row-cols-lg-3 g-3">
-        <div class="col">
-            <div class="gallery-item">
-                <img src="../images/food.jpg" alt="Plat du restaurant" />
-                <div class="gallery-overlay"><p class="titre-image">Food</p></div>
-                <div class="action-image-buttons">
-                    <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#EditionPhotoModal" data-titre="Food" data-image="../images/food.jpg">
-                        <i class="bi bi-pencil-square"></i>
-                    </button>
-                    <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#DeletePhotoModal" data-titre="Food" data-image="../images/food.jpg">
-                        <i class="bi bi-trash"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="col">
-            <div class="gallery-item">
-                <img src="../images/vins.jpg" alt="Vins" />
-                <div class="gallery-overlay"><p class="titre-image">Vins</p></div>
-                <div class="action-image-buttons">
-                    <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#EditionPhotoModal" data-titre="Vins" data-image="../images/vins.jpg">
-                        <i class="bi bi-pencil-square"></i>
-                    </button>
-                    <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#DeletePhotoModal" data-titre="Vins" data-image="../images/vins.jpg">
-                        <i class="bi bi-trash"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="col">
-            <div class="gallery-item">
-                <img src="../images/soupe.jpg" alt="Vin" />
-                <div class="gallery-overlay">
-                    <p class="titre-image">Soupe aux legumes</p>
-                </div>
-                <div class="action-image-buttons">
-                    <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#EditionPhotoModal" data-titre="Soupe" data-image="../images/soupe.jpg">
-                        <i class="bi bi-pencil-square"></i>
-                    </button>
-                    <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#DeletePhotoModal" data-titre="Soupe" data-image="../images/soupe.jpg">
-                        <i class="bi bi-trash"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="col">
-            <div class="gallery-item">
-                <img src="../images/chef.jpg" alt="Chef" />
-                <div class="gallery-overlay"><p class="titre-image">Chef</p></div>
-                <div class="action-image-buttons">
-                    <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#EditionPhotoModal" data-titre="Chef" data-image="../images/chef.jpg">
-                        <i class="bi bi-pencil-square"></i>
-                    </button>
-                    <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#DeletePhotoModal" data-titre="Chef" data-image="../images/chef.jpg">
-                        <i class="bi bi-trash"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="col">
-            <div class="gallery-item">
-                <img src="../images/clients.jpg" alt="Clients" />
-                <div class="gallery-overlay"><p class="titre-image">Clients</p></div>
-                <div class="action-image-buttons">
-                    <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#EditionPhotoModal" data-titre="Clients" data-image="../images/clients.jpg">
-                        <i class="bi bi-pencil-square"></i>
-                    </button>
-                    <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#DeletePhotoModal" data-titre="Clients" data-image="../images/clients.jpg">
-                        <i class="bi bi-trash"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="col">
-            <div class="gallery-item">
-                <img src="../images/saumon.jpg" alt="Saumon" />
-                <div class="gallery-overlay"><p class="titre-image">Saumon</p></div>
-                <div class="action-image-buttons">
-                    <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#EditionPhotoModal" data-titre="Saumon" data-image="../images/saumon.jpg">
-                        <i class="bi bi-pencil-square"></i>
-                    </button>
-                    <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#DeletePhotoModal" data-titre="Saumon" data-image="../images/saumon.jpg">
-                        <i class="bi bi-trash"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- Les photos sont ajoutées ici par galerie.js -->
+    <div class="row row-cols-2 row-cols-lg-3 g-3"></div>
 </div>
+
+<template id="galerieItemTemplate">
+    <div class="col">
+        <div class="gallery-item">
+            <img src="" alt="" />
+            <div class="gallery-overlay"><p class="titre-image"></p></div>
+            <div class="action-image-buttons">
+                <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#EditionPhotoModal">
+                    <i class="bi bi-pencil-square"></i>
+                </button>
+                <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#DeletePhotoModal">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</template>
 
 <!-- MODALE EDITION / AJOUT -->
 <div class="modal fade" id="EditionPhotoModal" tabindex="-1" aria-labelledby="EditionPhotoModalLabel" aria-hidden="true">
@@ -117,11 +45,11 @@
                 <form>
                     <div class="mb-3">
                         <label for="NamePhotoInput" class="form-label">Titre</label>
-                        <input type="text" class="form-control" id="NamePhotoInput" placeholder="Lasagnes à la bolognese" name="Titre" />
+                        <input type="text" class="form-control" id="NamePhotoInput" />
                     </div>
                     <div class="mb-3">
                         <label for="ImageInput" class="form-label">Image</label>
-                        <input type="file" class="form-control" id="ImageInput" name="Image" />
+                        <input type="file" class="form-control" id="ImageInput" />
                     </div>
                     <div class="text-center">
                         <button type="button" class="btn btn-primary">Enregistrer</button>

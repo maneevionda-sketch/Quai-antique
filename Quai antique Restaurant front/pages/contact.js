@@ -3,8 +3,7 @@ import { validateEmail, validateRequired, showError, showSuccess, clearValidatio
 const form = document.getElementById("formContact");
 
 // FIX
-if (!form) {
-} else {
+if (form) {
     form.addEventListener("submit", (e) => {
         e.preventDefault();
         clearValidation(form);

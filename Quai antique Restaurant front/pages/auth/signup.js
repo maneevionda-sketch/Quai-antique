@@ -1,5 +1,6 @@
 // Import des fonctions de validation (chemin absolu, marche sur toutes les routes)
-import { validateEmail, validateRequired, validatePassword, showError, showSuccess, clearValidation } from "/js/validation.js";
+import { apiUrl } from "/js/script.js";//NOSONAR
+import { validateEmail, validateRequired, validatePassword, showError, showSuccess, clearValidation } from "/js/validation.js";//NOSONAR
 
 const formInscription = document.getElementById("form-inscription");
 
@@ -11,14 +12,6 @@ if (formInscription) {
     const email = document.getElementById("EmailInput");
     const password = document.getElementById("PasswordInput");
     const confirm = document.getElementById("ValidatePasswordInput");
-    // Lit la liste des comptes simulés (tableau vide si rien ou si erreur)
-    const getUsers = () => {
-        try {
-            return JSON.parse(localStorage.getItem("users")) || [];
-        } catch {
-            return [];
-        }
-    };
 
     formInscription.addEventListener("submit", (e) => {
         e.preventDefault(); // Empêche le rechargement de la page
@@ -37,13 +30,10 @@ if (formInscription) {
             ok = false;
         } else showSuccess(nom);
 
-        // Email : format valide + pas déjà utilisé
+        // Email : format valide
         const emailValue = email.value.trim().toLowerCase();
         if (!validateEmail(emailValue)) {
             showError(email, "Email invalide");
-            ok = false;
-        } else if (getUsers().some((u) => u.email === emailValue)) {
-            showError(email, "Cet email est déjà utilisé");
             ok = false;
         } else showSuccess(email);
 
@@ -62,19 +52,39 @@ if (formInscription) {
         // Si un champ est faux, on s'arrête
         if (!ok) return;
 
-        // SIMULATION : on enregistre le compte dans le navigateur
-        // À SUPPRIMER quand le back sera branché
-        const users = getUsers();
-        users.push({
-            nom: nom.value.trim(),
-            prenom: prenom.value.trim(),
+        // Envoi de l'inscription au back
+        let myHeaders = new Headers();
+        myHeaders.append("Content-Type", "application/json");
+
+        let raw = JSON.stringify({
+            firstName: prenom.value.trim(),
+            lastName: nom.value.trim(),
             email: emailValue,
             password: password.value,
-            role: "client",
         });
-        localStorage.setItem("users", JSON.stringify(users));
 
-        // Redirection vers la connexion
-        window.location.href = "/signin";
+        let requestOptions = {
+            method: "POST",
+            headers: myHeaders,
+            body: raw,
+            redirect: "follow",
+        };
+
+        fetch(apiUrl + "registration", requestOptions)
+            .then((response) => {
+                if (response.ok) {
+                    return response.json();
+                } else {
+                    // Le back refuse (email déjà utilisé, données invalides...)
+                    showError(email, "Inscription impossible (cet email est peut-être déjà utilisé)");
+                }
+            })
+            .then((result) => {
+                // result vide si le back a refusé : on ne redirige pas
+                if (!result) return;
+                // Redirection vers la connexion
+                window.location.href = "/signin";
+            })
+            .catch((error) => console.log("error", error));
     });
 }

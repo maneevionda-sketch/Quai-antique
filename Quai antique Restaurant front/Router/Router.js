@@ -1,32 +1,57 @@
+import { getToken, getCookie, eraseCookie, RoleCookieName, tokenCookieName } from "../js/script.js";
 import { allRoutes, route404, websiteName } from "./allRoutes.js";
+
+// Convertit le rôle de l'API (ROLE_USER...) en rôle du menu (client, admin, leader)
+const getRole = () => {
+    const apiRole = getCookie(RoleCookieName);
+    if (apiRole === "ROLE_ADMIN") return "admin";
+    if (apiRole === "ROLE_USER") return "client";
+    if (apiRole === "ROLE_LEADER") return "leader";
+    // Si le cookie contient déjà "client" / "admin" / "leader", on le garde tel quel
+    if (apiRole === "admin" || apiRole === "client" || apiRole === "leader") return apiRole;
+    return null;
+};
 
 // Fonction qui récupère la route selon l'URL
 const getRouteByUrl = (url) => {
     let cleanUrl = url.split("?")[0].split("#")[0];
-    if (cleanUrl == "" || cleanUrl == "/index.html") cleanUrl = "/";
-    if (cleanUrl != "/" && cleanUrl.endsWith("/")) cleanUrl = cleanUrl.slice(0, -1);
+    if (cleanUrl === "" || cleanUrl === "/index.html") cleanUrl = "/";
+    if (cleanUrl !== "/" && cleanUrl.endsWith("/")) cleanUrl = cleanUrl.slice(0, -1);
     return allRoutes.find((route) => route.url === cleanUrl);
+};
+
+// Petite fonction pour naviguer sans recharger la page
+const navigateTo = (url) => {
+    window.history.pushState({}, "", url);
+    void loadContentPage();
 };
 
 // Fonction pour gérer les autorisations
 const checkAuthorize = (route) => {
-    const token = localStorage.getItem("token") || localStorage.getItem("accesstoken");
-    const role = localStorage.getItem("role"); // client, admin, leader
+    const token = getToken();
+    const role = getRole(); // client, admin, leader
 
     // Si la route demande d'être disconnected et qu'on est connecté -> accueil
     if (route.authorize.includes("disconnected") && token) {
-        window.location.replace("/");
+        navigateTo("/");
         return false;
     }
     // Si la route demande d'être connecté et qu'on ne l'est pas -> signin
     if (route.authorize.includes("connected") && !token) {
-        window.location.replace("/signin");
+        navigateTo("/signin");
         return false;
     }
-    // Si la route demande un rôle spécifique et qu'on ne l'a pas -> accueil
-    if (route.authorize.length > 0 && !route.authorize.includes("disconnected") && !route.authorize.includes("connected")) {
-        if (!token || !route.authorize.includes(role)) {
-            window.location.replace("/");
+    // MODIF : route réservée à des rôles précis (client, admin, leader)
+    const rolesPrecis = route.authorize.filter((r) => r !== "disconnected" && r !== "connected");
+    if (rolesPrecis.length > 0) {
+        // Pas connecté -> signin
+        if (!token) {
+            navigateTo("/signin");
+            return false;
+        }
+        // Connecté mais pas le bon rôle -> accueil
+        if (!rolesPrecis.includes(role)) {
+            navigateTo("/");
             return false;
         }
     }
@@ -35,17 +60,16 @@ const checkAuthorize = (route) => {
 
 // Fonction pour afficher/cacher les liens selon si on est connecté
 const showAndHideElementsForRoles = () => {
-    const token = localStorage.getItem("token") || localStorage.getItem("accesstoken");
-    const role = localStorage.getItem("role");
+    const token = getToken();
+    const role = getRole();
     document.querySelectorAll("[data-show]").forEach((element) => {
-        const showType = element.getAttribute("data-show");
+        const showType = element.dataset.show;
         let visible = false;
-        if (showType == "disconnected" && !token) visible = true;
-        if (showType == "connected" && token) visible = true;
-        if (showType == "role" && token) visible = true;
-        if (showType == "client" && role == "client") visible = true;
-        if (showType == "admin" && role == "admin") visible = true;
-        if (showType == "leader" && role == "leader") visible = true;
+        if (showType === "disconnected" && !token) visible = true;
+        if (showType === "connected" && token) visible = true;
+        if (showType === "client" && role === "client") visible = true;
+        if (showType === "admin" && role === "admin") visible = true;
+        if (showType === "leader" && role === "leader") visible = true;
         if (visible) element.classList.remove("d-none");
         else element.classList.add("d-none");
     });
@@ -96,25 +120,34 @@ const loadContentPage = async () => {
             scriptTag.setAttribute("src", actualRoute.pathJs + "?v=" + Date.now());
             document.body.appendChild(scriptTag);
         }
+
         showAndHideElementsForRoles();
+        // IMPORTANT : on ré-attache les clics sur les nouveaux liens de la page (ex: Réserver)
+        attachNavEvents();
     } catch (e) {
         console.error("Erreur lors du chargement de la page :", e);
-        document.getElementById("main-page").innerHTML = "<p class='text-center text-danger'>Erreur lors du chargement de la page.</p>";
+        document.getElementById("main-page").innerHTML = '<p class="text-center text-danger">Erreur lors du chargement de la page.</p>';
     }
 };
 
-// Déconnexion simulée : on efface la session et on retourne à l'accueil
+// Déconnexion : on efface la session (cookies) et on retourne à l'accueil
 const signout = () => {
-    ["token", "accesstoken", "role", "user"].forEach((k) => localStorage.removeItem(k));
-    window.location.replace("/");
+    eraseCookie(tokenCookieName);
+    eraseCookie(RoleCookieName);
+    navigateTo("/");
 };
 
 // Fonction pour gérer le clic sur un lien - évite le rechargement de page
 const routeEvent = (event) => {
-    event = event || window.event;
-    event.preventDefault();
     const target = event.target.closest("a");
     if (!target) return;
+
+    // On laisse passer les liens externes et les ancres
+    if (target.target === "_blank") return;
+    if (target.getAttribute("href")?.startsWith("#")) return;
+    if (target.getAttribute("href")?.startsWith("http")) return;
+
+    event.preventDefault();
 
     // Clic sur "Déconnexion" : on vide la session et on s'arrête là
     if (target.id === "btn-signout") {
@@ -123,18 +156,20 @@ const routeEvent = (event) => {
     }
 
     const url = new URL(target.href);
-    window.history.pushState({}, "", url.pathname);
-    loadContentPage();
+    navigateTo(url.pathname);
 };
 
 const attachNavEvents = () => {
-    document.querySelectorAll("header a").forEach((a) => {
+    //on écoute le header ET le contenu de la page, pas que le header
+    document.querySelectorAll("header a, #main-page a").forEach((a) => {
         a.removeEventListener("click", routeEvent);
         a.addEventListener("click", routeEvent);
     });
 };
 
-window.onpopstate = loadContentPage;
-loadHeader();
-loadContentPage();
-window.routeEvent = routeEvent;
+window.onpopstate = () => {
+    void loadContentPage();
+};
+
+void loadHeader();
+void loadContentPage();

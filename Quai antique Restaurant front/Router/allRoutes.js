@@ -1,10 +1,9 @@
 import Route from "./route.js";
-
 // Le tableau de toutes les routes de l'application
 export const allRoutes = [
     new Route("/", "Accueil - Quai Antique", "/pages/home.html", "", []),
-    new Route("/galerie", "Galerie", "/pages/galerie.html", "", []),
-    new Route("/carte", "La carte", "/pages/carte.html", "", []),
+    new Route("/galerie", "Galerie", "/pages/galerie.html", "/pages/galerie.js", []),
+    new Route("/carte", "La carte", "/pages/carte.html", "/pages/carte.js", []),
     new Route("/contact", "Contact", "/pages/contact.html", "/pages/contact.js", []),
 
     // Visiteur déconnecté - Connexion / Inscription
@@ -15,15 +14,19 @@ export const allRoutes = [
     new Route("/account", "Mon compte", "/pages/auth/account.html", "/pages/auth/account.js", ["client", "admin", "leader"]),
     new Route("/editPassword", "Changer mot de passe", "/pages/auth/editPassword.html", "/pages/auth/editPassword.js", ["client", "admin", "leader"]),
 
-    // Visiteur client - Réservation
-    new Route("/allResa", "Mes réservations", "/pages/reservation/allResa.html", "/pages/reservation/allResa.js", ["client"]),
-    new Route("/reserver", "Réserver", "/pages/reservation/reserver.html", "/pages/reservation/reserver.js", ["client"]),
+    // Visiteur client ou admin - Réservation (MODIF : "admin" ajouté)
+    new Route("/allResa", "Mes réservations", "/pages/reservation/allResa.html", "/pages/reservation/allResa.js", ["client", "admin"]),
+    new Route("/reserver", "Réserver", "/pages/reservation/reserver.html", "/pages/reservation/reserver.js", ["client", "admin"]),
 
     // Visiteur leader - Espace leader
-    new Route("/admin", "Espace leader", "/pages/admin/admin.html", "/pages/admin/admin.js", ["leader"]),
+    new Route("/leader", "Espace leader", "/pages/admin/leader.html", "", ["leader"]),
+
+    // Visiteur admin - Administration
+    new Route("/admin", "Administration", "/pages/admin/admin.html", "/pages/admin/admin.js", ["admin"]),
 
     // Visiteur admin - Administration carte
     new Route("/admin/carte", "Gérer la carte", "/pages/admin/carte.html", "/pages/admin/carte.js", ["admin"]),
+    new Route("/admin/reservations", "Réservations", "/pages/admin/reservations.html", "", ["admin"]),
 ];
 
 // La route 404

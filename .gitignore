@@ -1,0 +1,10 @@
+﻿node_modules/
+vendor/
+.vscode/
+.env.local
+.env.*.local
+var/cache/
+var/log/
+*.log
+.DS_Store
+Thumbs.db
