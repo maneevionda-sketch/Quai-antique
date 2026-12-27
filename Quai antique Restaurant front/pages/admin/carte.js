@@ -1,5 +1,5 @@
 import { validateRequired, showError, showSuccess, clearValidation } from "/js/validation.js";//NOSONAR
-import { apiUrl } from "/js/script.js";//NOSONAR
+import { apiUrl, getToken } from "/js/script.js";
 
 // Fonction qui valide le formulaire carte
 function validateFormCarte() {
@@ -46,7 +46,7 @@ if (modalEdition && modalDelete) {
     const categorie = document.getElementById("categorie");
     const modalTitle = modalEdition.querySelector(".modal-title");
     const btnSave = document.getElementById("btnSavePlat");
-    const btnConfirmDelete = document.getElementById("btnConfirmDelete");
+    const btnConfirmDelete = document.getElementById("btnConfirmDeletePlat");
     const deleteName = document.getElementById("deletePlatName");
 
     // Les plats écrits en dur dans le HTML sont retirés : ils viennent maintenant de l'API
