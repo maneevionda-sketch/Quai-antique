@@ -27,6 +27,7 @@ export const allRoutes = [
     // Visiteur admin - Administration carte
     new Route("/admin/carte", "Gérer la carte", "/pages/admin/carte.html", "/pages/admin/carte.js", ["admin"]),
     new Route("/admin/reservations", "Réservations", "/pages/admin/reservations.html", "", ["admin"]),
+    new Route("/admin/gestion", "Catégories et menus", "/pages/admin/gestion.html", "/pages/admin/gestion.js", ["admin"]),
 ];
 
 // La route 404

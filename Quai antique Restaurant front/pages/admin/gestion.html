@@ -1,0 +1,18 @@
+<div class="container p-4">
+    <h2 class="text-primary">Catégories</h2>
+    <form id="categoryForm" class="row g-2 mb-3">
+        <input type="hidden" name="id" />
+        <div class="col-md"><input class="form-control" name="title" placeholder="Titre" required /></div>
+        <div class="col-md-auto"><button class="btn btn-primary">Enregistrer</button></div>
+    </form>
+    <ul id="categoryListe" class="list-group mb-5"></ul>
+    <h2 class="text-primary">Menus</h2>
+    <form id="menuForm" class="row g-2 mb-3">
+        <input type="hidden" name="id" />
+        <div class="col-md"><input class="form-control" name="title" placeholder="Titre" required /></div>
+        <div class="col-md"><textarea class="form-control" name="description" placeholder="Choix possibles" required></textarea></div>
+        <div class="col-md-2"><input class="form-control" type="number" min="1" name="price" placeholder="Prix €" required /></div>
+        <div class="col-md-auto"><button class="btn btn-primary">Enregistrer</button></div>
+    </form>
+    <ul id="menuListe" class="list-group mb-5"></ul>
+</div>
