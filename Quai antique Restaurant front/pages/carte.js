@@ -68,3 +68,20 @@ const loadCarte = async () => {
 };
 
 void loadCarte();
+
+// Affichage des menus
+fetch(apiUrl + "menu")
+    .then((response) => (response.ok ? response.json() : []))
+    .then((menus) => {
+        document.getElementById("menus").replaceChildren(...menus.map((menu) => {
+            const bloc = document.createElement("div");
+            bloc.className = "mb-4";
+            for (const [balise, texte] of [["h3", menu.title + " - " + menu.price + " €"], ["p", menu.description]]) {
+                const el = document.createElement(balise);
+                el.textContent = texte;
+                bloc.append(el);
+            }
+            return bloc;
+        }));
+    })
+    .catch((error) => console.log("error", error));
