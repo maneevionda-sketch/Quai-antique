@@ -1,4 +1,4 @@
-import Route from "./Router.js";
+import Route from "./Route.js";
 // Le tableau de toutes les routes de l'application
 export const allRoutes = [
     new Route("/", "Accueil - Quai Antique", "/pages/home.html", "", []),
