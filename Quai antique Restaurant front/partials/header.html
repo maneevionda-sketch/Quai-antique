@@ -18,35 +18,24 @@
                 <li class="nav-item">
                     <a class="nav-link" href="/contact">Contact</a>
                 </li>
-                <!-- Visible uniquement si deconnecté -->
+                <!-- Visible uniquement si déconnecté -->
                 <li class="nav-item" data-show="disconnected">
                     <a class="nav-link" href="/signin">Connexion</a>
                 </li>
-                <!-- Visible uniquement si connecté -->
-                <li class="nav-item" data-show="connected">
-                    <a class="nav-link" href="/account">Mon compte</a>
-                </li>
-                <!-- Visible pour client -->
-                <li class="nav-item" data-show="client">
-                    <a class="nav-link" href="/allResa">Mes réservations</a>
-                </li>
-
-                <!-- Visible pour leader -->
-                <li class="nav-item" data-show="leader">
-                    <a class="nav-link" href="/admin">Espace Leader</a>
-                </li>
-
-                <!-- Visible pour admin -->
-                <li class="nav-item" data-show="admin">
-                    <a class="nav-link" href="/admin/carte">Administration</a>
-                </li>
-                <li class="nav-item" data-show="admin">
-                    <a class="nav-link" href="/admin/gestion">Catégories et menus</a>
-                </li>
-
-                <!-- Visible si connecté -->
-                <li class="nav-item" data-show="connected">
-                    <a class="nav-link" href="/" id="btn-signout">Déconnexion</a>
+                <!-- Menu de la personne connectée -->
+                <li class="nav-item dropdown" data-show="connected">
+                    <button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                        Mon compte
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="/account">Mon profil</a></li>
+                        <li data-show="client"><a class="dropdown-item" href="/allResa">Mes réservations</a></li>
+                        <li data-show="leader"><a class="dropdown-item" href="/admin">Espace Leader</a></li>
+                        <li data-show="admin"><a class="dropdown-item" href="/admin/carte">Gérer les plats</a></li>
+                        <li data-show="admin"><a class="dropdown-item" href="/admin/gestion">Catégories et menus</a></li>
+                        <li><hr class="dropdown-divider" /></li>
+                        <li><a class="dropdown-item" href="/" id="btn-signout">Déconnexion</a></li>
+                    </ul>
                 </li>
             </ul>
         </div>
