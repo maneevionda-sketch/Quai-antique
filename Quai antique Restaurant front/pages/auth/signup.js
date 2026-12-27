@@ -61,6 +61,8 @@ if (formInscription) {
             lastName: nom.value.trim(),
             email: emailValue,
             password: password.value,
+            guestNumber: Number.parseInt(document.getElementById("NbConvivesInput").value, 10) || null,
+            allergy: document.getElementById("AllergieInput").value.trim(),
         });
 
         let requestOptions = {

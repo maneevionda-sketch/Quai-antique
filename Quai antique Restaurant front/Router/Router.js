@@ -92,6 +92,18 @@ const loadHeader = async () => {
     }
 };
 
+// Fonction qui charge le footer
+const loadFooter = async () => {
+    try {
+        const response = await fetch("/partials/footer.html");
+        if (!response.ok) throw new Error("footer.html not found");
+        document.getElementById("footer").innerHTML = await response.text();
+    } catch (e) {
+        console.error("Erreur chargement footer :", e);
+    }
+};
+
+void loadFooter();
 // Fonction qui charge le contenu de la page
 const loadContentPage = async () => {
     try {

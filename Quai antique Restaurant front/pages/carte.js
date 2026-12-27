@@ -1,4 +1,4 @@
-import { apiUrl } from "..script.js";
+import { apiUrl } from "/js/script.js";
 
 // Récupération du conteneur de la carte
 const container = document.getElementById("main-page").querySelector(".container.my-5");

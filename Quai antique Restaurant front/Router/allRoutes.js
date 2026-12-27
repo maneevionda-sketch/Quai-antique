@@ -1,4 +1,4 @@
-import Route from "./route.js";
+import Route from "./Router.js";
 // Le tableau de toutes les routes de l'application
 export const allRoutes = [
     new Route("/", "Accueil - Quai Antique", "/pages/home.html", "", []),
@@ -12,9 +12,9 @@ export const allRoutes = [
 
     // Visiteur connecté - Mon compte / Changer mot de passe
     new Route("/account", "Mon compte", "/pages/auth/account.html", "/pages/auth/account.js", ["client", "admin", "leader"]),
-    new Route("/editPassword", "Changer mot de passe", "/pages/auth/editPassword.html", "/pages/auth/editPassword.js", ["client", "admin", "leader"]),
+    new Route("/editPassword", "Changer mot de passe", "/pages/auth/editpassword.html", "/pages/auth/editpassword.js", ["client", "admin", "leader"]),
 
-    // Visiteur client ou admin - Réservation (MODIF : "admin" ajouté)
+    // Visiteur client ou admin - Réservation (MODIF : "admin" )
     new Route("/allResa", "Mes réservations", "/pages/reservation/allResa.html", "/pages/reservation/allResa.js", ["client", "admin"]),
     new Route("/reserver", "Réserver", "/pages/reservation/reserver.html", "/pages/reservation/reserver.js", ["client", "admin"]),
 

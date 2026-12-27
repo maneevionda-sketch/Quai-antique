@@ -16,6 +16,40 @@ function afficherMessage(type, texte) {
 }
 
 const form = document.getElementById("formReservation");
+
+const dateInput = document.getElementById("dateInput");
+const heureInput = document.getElementById("heureInput");
+heureInput.step = 900; // créneaux de 15 minutes
+
+// Préremplissage avec les réglages du client
+fetch(apiUrl + "account/me", { headers: { "X-AUTH-TOKEN": getToken() } })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((user) => {
+        if (!user) return;
+        document.getElementById("personnesInput").value = user.guestNumber || "";
+        document.getElementById("allergieInput").value = user.allergy || "";
+    })
+    .catch((error) => console.log("error", error));
+
+// Places restantes, sans recharger la page
+const dispo = document.createElement("p");
+heureInput.parentElement.appendChild(dispo);
+const afficherDispo = async () => {
+    if (!dateInput.value || !heureInput.value) return;
+    try {
+        const params = new URLSearchParams({ date: dateInput.value, heure: heureInput.value });
+        const response = await fetch(apiUrl + "reservation/disponibilite?" + params);
+        if (!response.ok) throw new Error("Erreur " + response.status);
+        const { places } = await response.json();
+        dispo.textContent = places > 0 ? places + " places disponibles" : "Complet ou fermé à cette heure";
+    } catch (e) {
+        console.error(e);
+        dispo.textContent = "";
+    }
+};
+dateInput.addEventListener("change", afficherDispo);
+heureInput.addEventListener("change", afficherDispo);
+
 form.addEventListener("submit", (e) => {
     e.preventDefault();
     clearValidation(form);
