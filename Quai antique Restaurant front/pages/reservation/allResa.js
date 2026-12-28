@@ -1,7 +1,7 @@
 // Import de l'url de l'API et de la lecture du token
 import { apiUrl, getToken } from "/js/script.js";//NOSONAR
 
-const conteneur = document.querySelector(".allreservations");
+const conteneur = document.querySelector(".allReservations");
 
 // On n'exécute le code que si la liste existe sur la page
 if (conteneur) {
