@@ -92,12 +92,25 @@ const loadHeader = async () => {
     }
 };
 
+// Horaires définis par l'administrateur, affichés dans le pied de page
+const afficherHoraires = async () => {
+    const zone = document.getElementById("horaires");
+    if (!zone) return;
+    const response = await fetch(apiUrl + "horaires");
+    if (!response.ok) return;
+    const { midi, soir } = await response.json();
+    // Un service dure 2 heures
+    const fin = (debut) => String(Number(debut.slice(0, 2)) + 2).padStart(2, "0") + debut.slice(2);
+    zone.textContent = `Du mardi au dimanche : ${midi} - ${fin(midi)} et ${soir} - ${fin(soir)}`;
+};
+
 // Fonction qui charge le footer
 const loadFooter = async () => {
     try {
         const response = await fetch("/partials/footer.html");
         if (!response.ok) throw new Error("footer.html not found");
         document.getElementById("footer").innerHTML = await response.text();
+        await afficherHoraires();
 
         // Horaires définis par l'administrateur
         const reponse = await fetch(apiUrl + "horaires");
