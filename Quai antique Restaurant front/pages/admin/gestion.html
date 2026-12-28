@@ -10,9 +10,24 @@
     <form id="menuForm" class="row g-2 mb-3">
         <input type="hidden" name="id" />
         <div class="col-md"><input class="form-control" name="title" placeholder="Titre" required /></div>
-        <div class="col-md"><textarea class="form-control" name="description" placeholder="Choix possibles" required></textarea></div>
-        <div class="col-md-2"><input class="form-control" type="number" min="1" name="price" placeholder="Prix €" required /></div>
+        <div class="col-md"><textarea class="form-control" name="description" placeholder="Choix possibles"
+                required></textarea></div>
+        <div class="col-md-2"><input class="form-control" type="number" min="1" name="price" placeholder="Prix €"
+                required /></div>
         <div class="col-md-auto"><button class="btn btn-primary">Enregistrer</button></div>
     </form>
     <ul id="menuListe" class="list-group mb-5"></ul>
+</div>
+
+<div class="container p-4">
+    <h2 class="text-primary">Horaires et capacité</h2>
+    <form id="horairesForm" class="row g-2">
+        <div class="col-md"><label class="form-label">Ouverture midi <input type="time" step="900" class="form-control"
+                    name="midi" required /></label></div>
+        <div class="col-md"><label class="form-label">Ouverture soir <input type="time" step="900" class="form-control"
+                    name="soir" required /></label></div>
+        <div class="col-md"><label class="form-label">Convives maximum <input type="number" min="1" class="form-control"
+                    name="maxGuest" required /></label></div>
+        <div class="col-12"><button class="btn btn-primary">Enregistrer</button></div>
+    </form>
 </div>

@@ -33,7 +33,7 @@ function checkCredentials() {
     myHeaders.append("Content-Type", "application/json");
 
     let raw = JSON.stringify({
-        username: emailInput.value.trim(),
+        username: emailInput.value.trim().toLowerCase(),
         password: passwordInput.value,
     });
 

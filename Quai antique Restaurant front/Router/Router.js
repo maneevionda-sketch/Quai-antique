@@ -1,4 +1,4 @@
-import { getToken, getCookie, eraseCookie, RoleCookieName, tokenCookieName } from "../js/script.js";
+import { getToken, getCookie, eraseCookie, RoleCookieName, tokenCookieName, apiUrl } from "../js/script.js";
 import { allRoutes, route404, websiteName } from "./allRoutes.js";
 
 // Convertit le rôle de l'API (ROLE_USER...) en rôle du menu (client, admin, leader)
@@ -98,6 +98,14 @@ const loadFooter = async () => {
         const response = await fetch("/partials/footer.html");
         if (!response.ok) throw new Error("footer.html not found");
         document.getElementById("footer").innerHTML = await response.text();
+
+        // Horaires définis par l'administrateur
+        const reponse = await fetch(apiUrl + "horaires");
+        if (!reponse.ok) return;
+        const { midi, soir } = await reponse.json();
+        const fin = (heure) => String(Number(heure.slice(0, 2)) + 2).padStart(2, "0") + heure.slice(2);
+        document.getElementById("horaires").textContent =
+            `Du mardi au dimanche ${midi}-${fin(midi)} et ${soir}-${fin(soir)}`;
     } catch (e) {
         console.error("Erreur chargement footer :", e);
     }

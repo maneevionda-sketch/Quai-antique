@@ -72,3 +72,31 @@ const gerer = (type) => {
 
 gerer("category");
 gerer("menu");
+
+// Horaires et capacité
+const horairesForm = document.getElementById("horairesForm");
+
+fetch(apiUrl + "horaires")
+    .then((response) => response.json())
+    .then((horaires) => {
+        for (const [cle, valeur] of Object.entries(horaires)) {
+            horairesForm.elements[cle].value = valeur;
+        }
+    })
+    .catch((e) => console.error(e));
+
+horairesForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    try {
+        const response = await fetch(apiUrl + "horaires", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json", "X-AUTH-TOKEN": getToken() },
+            body: JSON.stringify(Object.fromEntries(new FormData(horairesForm))),
+        });
+        const json = await response.json();
+        if (!response.ok) throw new Error(json.message || "Erreur " + response.status);
+        alert("Horaires enregistrés");
+    } catch (e) {
+        alert(e.message);
+    }
+});
